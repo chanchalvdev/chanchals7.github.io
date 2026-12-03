@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Instrument_Sans, Martian_Mono } from "next/font/google";
 import { AskMe } from "@/components/chat/ask-me";
 import { JsonLd } from "@/components/seo/json-ld";
 import { profile } from "@/content/portfolio";
@@ -12,22 +12,17 @@ import {
 import { graph, personSchema, websiteSchema } from "@/lib/structured-data";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+// Instrument Sans for everything people read; Martian Mono for the flap
+// board, codes and small labels. Variable names are kept from the old system.
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-space",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: "italic",
+const martianMono = Martian_Mono({
   subsets: ["latin"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-ibm-mono",
   display: "swap",
 });
@@ -118,11 +113,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ecebe6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0c" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#0c0e11",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -133,17 +125,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${bricolage.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
-      suppressHydrationWarning
+      // The Departures design is night-only; data-theme keeps `dark:` utilities on.
+      data-theme="dark"
+      className={`h-full antialiased ${instrumentSans.variable} ${martianMono.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            // Light unless the visitor explicitly chose dark before.
-            __html: `(function(){var t='light';try{if(localStorage.getItem('theme')==='dark')t='dark';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();`,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col bg-page">
         {/* Person + WebSite are site-wide facts; per-page graphs reference
             these by @id instead of restating them. */}

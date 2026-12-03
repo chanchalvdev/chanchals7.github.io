@@ -73,7 +73,7 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
       <Navbar />
       <main>
         <article className="px-3 pb-6 pt-6 sm:px-6">
-          <div className="mx-auto grid max-w-[82rem] gap-3.5 lg:grid-cols-12">
+          <div className="mx-auto grid max-w-[70rem] gap-3.5 lg:grid-cols-12">
             <header className="tile p-7 sm:p-10 lg:col-span-12">
               <BackButton />
               <p className="bp-divider lbl mt-8 text-ink-faint">

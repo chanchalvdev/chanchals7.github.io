@@ -59,7 +59,7 @@ export function GitHubTile({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="tile tile-hover flex h-full flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center sm:gap-6"
+      className="tile tile-hover flex h-full flex-col justify-between gap-5 p-6"
     >
       <div className="shrink-0">
         <p className="lbl flex items-center gap-1.5 text-ink-faint">
@@ -80,7 +80,7 @@ export function GitHubTile({
       </div>
       {recent.length ? (
         <div
-          className="grid min-w-0 flex-1 grid-flow-col grid-rows-7 gap-[3px]"
+          className="grid min-w-0 grid-flow-col grid-rows-7 gap-[3px]"
           role="img"
           aria-label={`Contribution activity over the last ${recent.length} weeks`}
         >

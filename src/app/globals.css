@@ -3,116 +3,77 @@
 /* `dark:` follows the theme toggle (data-theme), not the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Bento design system. Light is the base palette so the page is light before
-   any script runs; [data-theme="dark"] opts into night.
-   - Text tokens (--ink*) flip with the theme.
-   - Tile tokens (--tile-*) come in bg/fg pairs so text on a coloured tile is
-     always AA, whichever theme is active. Lime is the signature accent and
-     keeps dark text in both themes. */
+/* Departures design system: one night palette, warm off-white ink, amber as
+   the only accent (the colour of the flap board's live status).
+   The site is dark-only; the root carries data-theme="dark" so `dark:`
+   utilities still apply. Token names are kept from the old system so every
+   page (blog, admin, case studies, chat) re-skins without code changes.
+   - Text tokens (--ink*) are each >= 4.5:1 on --page and --surface.
+   - Tile tokens come in bg/fg pairs; "lime" is now the amber accent tile. */
 :root {
-  --font-space: "Bricolage Grotesque", "Geist", "Segoe UI", system-ui, sans-serif;
-  --font-ibm-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-space: "Instrument Sans", system-ui, sans-serif;
+  --font-ibm-mono: "Martian Mono", "SFMono-Regular", Menlo, monospace;
+  --font-serif: "Instrument Sans", system-ui, sans-serif;
 
-  --background: #e4e2dc;
-  --foreground: #16151a;
-  --page: #ecebe6;
-  --surface: #ffffff;
-  --surface-soft: #f4f3ef;
-  --surface-warm: #e9e8e2;
-  --muted: #e9e8e2;
-  --border: rgba(22, 21, 26, 0.08);
+  color-scheme: dark;
 
-  /* Ink scale. Three text levels, each >= 4.5:1 on page and surface. */
-  --ink: #16151a;
-  --ink-soft: #55535c;
-  --ink-faint: #64626b;
+  --background: #0c0e11;
+  --foreground: #ede6d6;
+  --page: #0c0e11;
+  --surface: #14171b;
+  --surface-soft: #181b20;
+  --surface-warm: #1f2329;
+  --muted: #1f2329;
+  --border: rgba(237, 230, 214, 0.1);
 
-  /* Boundary for form controls (>= 3:1, WCAG 1.4.11). */
-  --border-control: rgba(22, 21, 26, 0.45);
+  --ink: #ede6d6;
+  --ink-soft: #b3aea3;
+  --ink-faint: #8e9196;
 
-  --signal: #1d7a3a;
-  --cobalt: #4c3fd0;
-  --cobalt-light: rgba(76, 63, 208, 0.09);
-  --amber: #9a5b00;
-  --coral: #be123c;
-  --coral-light: rgba(190, 18, 60, 0.08);
-  --lime: #4d7c0f;
-  --lime-light: rgba(77, 124, 15, 0.08);
-  --violet: #6d28d9;
+  --border-control: rgba(237, 230, 214, 0.38);
 
-  --tile-lime-bg: #d8f36b;
-  --tile-lime-fg: #16151a;
-  --tile-lav-bg: #cdc6ff;
-  --tile-lav-fg: #1d1940;
-  --tile-peach-bg: #ffd2b8;
-  --tile-peach-fg: #3a1c0c;
-  --tile-sky-bg: #c4e4ff;
-  --tile-sky-fg: #0f2a40;
-  --tile-ink-bg: #16151a;
-  --tile-ink-fg: #f4f3ef;
-  --tile-ink-soft: #b0aeb8;
-  --tile-ink-raised: #26252c;
+  --amber-accent: #f4b43a;
+  --signal: #8fd6a4;
+  --cobalt: #f4b43a;
+  --cobalt-light: rgba(244, 180, 58, 0.12);
+  --amber: #f4b43a;
+  --coral: #f2867a;
+  --coral-light: rgba(242, 134, 122, 0.12);
+  --lime: #f4b43a;
+  --lime-light: rgba(244, 180, 58, 0.12);
+  --violet: #c9b8ff;
 
-  --gh-1: #e6f7a6;
-  --gh-2: #c5e94a;
-  --gh-3: #86b015;
-  --gh-4: #4d7012;
-}
+  --tile-lime-bg: #f4b43a;
+  --tile-lime-fg: #0c0e11;
+  --tile-lav-bg: #181b20;
+  --tile-lav-fg: #ede6d6;
+  --tile-peach-bg: #181b20;
+  --tile-peach-fg: #ede6d6;
+  --tile-sky-bg: #181b20;
+  --tile-sky-fg: #ede6d6;
+  --tile-ink-bg: #1f2329;
+  --tile-ink-fg: #ede6d6;
+  --tile-ink-soft: #a9a59c;
+  --tile-ink-raised: #272c33;
 
-[data-theme="dark"] {
-  --background: #0c0c0e;
-  --foreground: #f4f4f5;
-  --page: #0a0a0c;
-  --surface: #161619;
-  --surface-soft: #1d1d21;
-  --surface-warm: #242429;
-  --muted: #242429;
-  --border: rgba(255, 255, 255, 0.08);
-  --ink: #f4f4f5;
-  --ink-soft: #b4b2bb;
-  --ink-faint: #9b99a3;
-  --border-control: rgba(255, 255, 255, 0.35);
-  --signal: #8ee0a9;
-  --cobalt: #b3aaff;
-  --cobalt-light: rgba(179, 170, 255, 0.12);
-  --amber: #f5c065;
-  --coral: #fb7185;
-  --coral-light: rgba(251, 113, 133, 0.1);
-  --lime: #d8f36b;
-  --lime-light: rgba(216, 243, 107, 0.1);
-  --violet: #c4b5fd;
-
-  --tile-lav-bg: #25213f;
-  --tile-lav-fg: #e3dfff;
-  --tile-peach-bg: #33221a;
-  --tile-peach-fg: #ffdcc8;
-  --tile-sky-bg: #142636;
-  --tile-sky-fg: #d3ebff;
-  /* Lifted off --page so ink tiles and buttons stay visible in dark mode. */
-  --tile-ink-bg: #1f1f24;
-  --tile-ink-fg: #f4f4f5;
-  --tile-ink-soft: #a3a1ab;
-  --tile-ink-raised: #2b2b31;
-
-  --gh-1: #3b4a14;
-  --gh-2: #66801c;
-  --gh-3: #a2c932;
-  --gh-4: #d8f36b;
+  --gh-1: #3a2f17;
+  --gh-2: #6b5120;
+  --gh-3: #b07f27;
+  --gh-4: #f4b43a;
 
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-lift: 0 10px 30px rgba(0, 0, 0, 0.45);
   --shadow-float: 0 18px 50px rgba(0, 0, 0, 0.6);
   --shadow-portrait: 0 20px 50px rgba(0, 0, 0, 0.5);
-  --shadow-cobalt: 0 8px 24px rgba(179, 170, 255, 0.15);
+  --shadow-cobalt: 0 8px 24px rgba(244, 180, 58, 0.15);
 }
 
 @theme {
-  --shadow-soft: 0 1px 2px rgba(22, 21, 26, 0.04);
-  --shadow-lift: 0 12px 30px rgba(22, 21, 26, 0.08);
-  --shadow-float: 0 18px 50px rgba(22, 21, 26, 0.16);
-  --shadow-portrait: 0 20px 50px rgba(22, 21, 26, 0.14);
-  --shadow-cobalt: 0 8px 24px rgba(76, 63, 208, 0.18);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lift: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 18px 50px rgba(0, 0, 0, 0.6);
+  --shadow-portrait: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --shadow-cobalt: 0 8px 24px rgba(244, 180, 58, 0.15);
 }
 
 @theme inline {
@@ -211,7 +172,7 @@ select {
 .container-shell {
   margin-inline: auto;
   width: 100%;
-  max-width: 82rem;
+  max-width: 70rem;
 }
 
 .section-band {
@@ -230,31 +191,24 @@ select {
 
 .text-display {
   font-family: var(--font-space), sans-serif;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 h1, h2, h3 {
   font-family: var(--font-space), sans-serif;
+  font-weight: 500;
   letter-spacing: -0.025em;
 }
 
-/* Editorial accent: one italic serif word inside a grotesk headline */
+/* Accent word inside a headline: amber, same face. */
 .serif-accent {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  color: var(--amber-accent);
 }
 
-/* Lime highlighter pill behind a word */
 .mark-lime {
-  display: inline-block;
-  border-radius: 0.3em;
-  background: var(--tile-lime-bg);
-  color: var(--tile-lime-fg);
-  padding: 0 0.2em 0.06em;
-  transform: rotate(-2deg);
+  color: var(--amber-accent);
 }
 
 .gradient-text {
@@ -265,7 +219,7 @@ h1, h2, h3 {
 .tile {
   position: relative;
   overflow: hidden;
-  border-radius: 1.75rem;
+  border-radius: 0.75rem;
   background: var(--surface);
   border: 1px solid var(--border);
 }
@@ -275,8 +229,7 @@ h1, h2, h3 {
 }
 
 .tile-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
+  border-color: rgba(237, 230, 214, 0.28);
 }
 
 .tile-lime { background: var(--tile-lime-bg); color: var(--tile-lime-fg); border-color: transparent; }
@@ -296,7 +249,7 @@ h1, h2, h3 {
 /* Legacy alias used by secondary pages */
 .card {
   border: 1px solid var(--border);
-  border-radius: 1.5rem;
+  border-radius: 0.75rem;
   background: var(--surface);
 }
 
@@ -305,8 +258,7 @@ h1, h2, h3 {
 }
 
 .card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
+  border-color: rgba(237, 230, 214, 0.28);
 }
 
 .chip {
@@ -561,26 +513,14 @@ h1, h2, h3 {
   }
 }
 
-/* ── Glass navbar ──
-   Frosted capsule in the Apple vein: translucent surface, saturate+blur on
-   what scrolls beneath, a hairline highlight along the top edge, and a soft
-   shadow that deepens once the page has scrolled. */
+/* ── Header surface ── solid night with a hairline, no frosted capsule. */
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-bg-dense: rgba(255, 255, 255, 0.88);
-  --glass-edge: rgba(255, 255, 255, 0.7);
-  --glass-rim: rgba(22, 21, 26, 0.07);
-  --glass-shadow: 0 1px 1px rgba(22, 21, 26, 0.03), 0 8px 28px rgba(22, 21, 26, 0.07);
-  --glass-shadow-raised: 0 1px 1px rgba(22, 21, 26, 0.04), 0 14px 40px rgba(22, 21, 26, 0.13);
-}
-
-[data-theme="dark"] {
-  --glass-bg: rgba(28, 28, 32, 0.66);
-  --glass-bg-dense: rgba(28, 28, 32, 0.86);
-  --glass-edge: rgba(255, 255, 255, 0.12);
-  --glass-rim: rgba(255, 255, 255, 0.07);
-  --glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.35);
-  --glass-shadow-raised: 0 1px 1px rgba(0, 0, 0, 0.35), 0 14px 40px rgba(0, 0, 0, 0.55);
+  --glass-bg: rgba(12, 14, 17, 0.88);
+  --glass-bg-dense: rgba(12, 14, 17, 0.97);
+  --glass-edge: transparent;
+  --glass-rim: rgba(237, 230, 214, 0.1);
+  --glass-shadow: none;
+  --glass-shadow-raised: none;
 }
 
 .glass {
@@ -602,98 +542,35 @@ h1, h2, h3 {
   .glass { background: var(--surface); }
 }
 
-/* ── Book a call ── lime pill with a tear-off calendar page */
+/* ── Book a call ── plain amber pill */
 .book-call {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  height: 2.5rem;
-  padding: 0 0.85rem 0 0.3rem;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
   border-radius: 999px;
-  background: var(--tile-lime-bg);
-  color: var(--tile-lime-fg);
+  background: var(--amber-accent);
+  color: #0c0e11;
   font-size: 0.875rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 10px color-mix(in srgb, var(--tile-lime-bg) 45%, transparent);
-  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 250ms ease;
+  font-weight: 600;
+  transition: opacity 200ms ease;
 }
 
 .book-call:hover {
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px color-mix(in srgb, var(--tile-lime-bg) 60%, transparent);
+  opacity: 0.88;
 }
 
 .book-call:focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
 .book-call-block {
   display: flex;
   width: 100%;
-  height: 3.25rem;
-  padding-right: 1rem;
-  border-radius: 1rem;
-}
-
-.cal-page {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 1.85rem;
-  height: 2rem;
-  overflow: visible;
-  border-radius: 0.45rem;
-  background: #fff;
-  color: #16151a;
-  box-shadow: 0 1px 0 rgba(22, 21, 26, 0.18), 0 2px 4px rgba(22, 21, 26, 0.12);
-  transform-origin: 50% 0;
-  transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* A second page peeking underneath, so the glyph reads as a pad */
-.cal-page::after {
-  content: "";
-  position: absolute;
-  inset: 3px 2px -3px;
-  z-index: -1;
-  border-radius: 0.45rem;
-  background: rgba(255, 255, 255, 0.6);
-}
-
-.cal-page-head {
-  display: block;
-  border-radius: 0.45rem 0.45rem 0 0;
-  background: #16151a;
-  color: var(--tile-lime-bg);
-  font-family: var(--font-ibm-mono);
-  font-size: 0.5rem;
-  font-weight: 700;
-  line-height: 0.7rem;
-  letter-spacing: 0.06em;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.cal-page-day {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  font-size: 0.85rem;
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-/* "Slots open" */
-.cal-page-dot {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: #22a74a;
-  box-shadow: 0 0 0 2px var(--tile-lime-bg);
+  min-height: 3.25rem;
+  border-radius: 0.75rem;
 }
 
 .book-call-arrow {
@@ -704,12 +581,89 @@ h1, h2, h3 {
   transform: translate(2px, -2px);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .book-call:hover .cal-page {
-    transform: rotate(-8deg) translateY(-1px);
+/* ── Home: Departures ──────────────────────────────────────────────── */
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72.5rem;
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+
+.hairline {
+  border-top: 1px solid var(--border);
+}
+
+/* Split-flap tiles. --fs is the glyph size; every tile is one glyph wide. */
+.board {
+  --fs: clamp(12px, 1.45vw, 19px);
+  --tw: calc(var(--fs) * 0.98);
+}
+
+.flap-cell {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+
+.flap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tw);
+  height: calc(var(--fs) * 1.62);
+  border-radius: 2px;
+  background: linear-gradient(#1f2329 0 50%, #181b20 50%);
+  color: var(--ink);
+  font: 400 var(--fs) / 1 var(--font-ibm-mono);
+}
+
+.flap::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--page);
+  opacity: 0.9;
+}
+
+.flap.is-flipping {
+  animation: flap-turn 0.11s ease-in;
+}
+
+@keyframes flap-turn {
+  50% { transform: scaleY(0.15); }
+}
+
+.board-row.is-warm .flap-status .flap {
+  color: var(--amber-accent);
+}
+
+.board-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.board-row.is-open .board-detail {
+  grid-template-rows: 1fr;
+}
+
+.board-sign {
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms ease;
+}
+
+.board-row.is-open .board-sign {
+  transform: rotate(45deg);
+  color: var(--amber-accent);
+}
+
+@media (max-width: 560px) {
+  .board {
+    --fs: 10.5px;
   }
 
-  .cal-page-dot {
-    animation: pulse-dot 2.4s ease-in-out infinite;
+  .flap-code {
+    display: none;
   }
 }

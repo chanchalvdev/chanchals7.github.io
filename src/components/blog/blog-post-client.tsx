@@ -129,7 +129,7 @@ function BlogPostView({
       <>
         <Navbar />
         <main className="px-3 pb-6 pt-6 sm:px-6">
-          <div className="tile mx-auto max-w-[82rem] space-y-4 p-7 sm:p-10">
+          <div className="tile mx-auto max-w-[70rem] space-y-4 p-7 sm:p-10">
             <div className="h-4 w-28 animate-pulse rounded-full bg-muted" />
             <div className="h-12 w-3/4 animate-pulse rounded-full bg-muted" />
             {[1, 2, 3, 4].map((i) => (
@@ -147,7 +147,7 @@ function BlogPostView({
       <>
         <Navbar />
         <main className="px-3 pb-6 pt-6 sm:px-6">
-          <div className="tile mx-auto flex min-h-[60vh] max-w-[82rem] flex-col items-center justify-center px-7 py-20 text-center">
+          <div className="tile mx-auto flex min-h-[60vh] max-w-[70rem] flex-col items-center justify-center px-7 py-20 text-center">
             <p className="bp-divider lbl text-ink-faint">404 · Not found</p>
             <h1 className="text-display mt-4 text-4xl font-extrabold text-ink sm:text-5xl">
               Post not <span className="serif-accent">found</span>
@@ -174,7 +174,7 @@ function BlogPostView({
       <Navbar />
       <main>
         <article className="px-3 pb-6 pt-6 sm:px-6">
-          <div className="mx-auto grid max-w-[82rem] gap-3.5 lg:grid-cols-12">
+          <div className="mx-auto grid max-w-[70rem] gap-3.5 lg:grid-cols-12">
             <header className="tile p-7 sm:p-10 lg:col-span-12">
               <Link href="/blog" className={backLink}>
                 <ArrowLeft className="size-4" aria-hidden="true" />

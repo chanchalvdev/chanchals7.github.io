@@ -71,9 +71,34 @@ export const capabilities = [
   },
 ];
 
+/** Home page "What I do" — four disciplines, each with the tools behind it. */
+export const whatIDo = [
+  {
+    title: "Forward deployed",
+    text: "I work on site with analysts, operators and decision-makers, find the problem worth solving, prototype in days and stay through rollout.",
+    tags: ["Client-facing lead", "Discovery", "Rapid prototyping", "Stakeholder rollout"],
+  },
+  {
+    title: "AI agents & security",
+    text: "Multi-agent systems with scoped tools and credentials, guardrails, human approval and an audit log of every action.",
+    tags: ["Agno", "LangGraph", "Pydantic AI", "MCP", "RAG", "Evals", "Langfuse", "Self-hosted models"],
+  },
+  {
+    title: "Backend & platform",
+    text: "Go and Python services that keep long-running AI workflows fault-tolerant and resumable.",
+    tags: ["Python", "FastAPI", "Go", "Kafka", "Temporal", "PostgreSQL", "gRPC", "Kubernetes (AKS)"],
+  },
+  {
+    title: "Full stack",
+    text: "React and Next.js products, from SaaS dashboards to internal tools, shipping since 2020.",
+    tags: ["React", "Next.js", "TypeScript", "TanStack Query", "Tailwind CSS", "Node.js"],
+  },
+];
+
 export const experience = [
   {
     company: "CPX",
+    board: { code: "CPX", destination: "CPX AUH", status: "ON STAND" },
     role: "Senior Full Stack Engineer (AI Engineering)",
     location: "Abu Dhabi, UAE",
     period: "Aug 2025 — Present",
@@ -92,6 +117,7 @@ export const experience = [
   },
   {
     company: "HCL Technologies (client: HP Inc.)",
+    board: { code: "HCL", destination: "HP INC", status: "LANDED" },
     role: "Technical Lead",
     location: "Bengaluru, India",
     period: "Apr 2025 — Aug 2025",
@@ -106,6 +132,7 @@ export const experience = [
   },
   {
     company: "StackGuardian",
+    board: { code: "STG", destination: "STACKGUARDIAN", status: "LANDED" },
     role: "Founding Software Engineer",
     location: "Germany — Remote",
     period: "Jul 2024 — Mar 2025",
@@ -120,6 +147,7 @@ export const experience = [
   },
   {
     company: "Thor Solutions",
+    board: { code: "THR", destination: "THOR", status: "LANDED" },
     role: "Full Stack Developer & DevOps Engineer",
     location: "Remote, India",
     period: "Jan 2023 — Jun 2024",
@@ -134,6 +162,7 @@ export const experience = [
   },
   {
     company: "Masai School",
+    board: { code: "MAS", destination: "MASAI SCHOOL", status: "LANDED" },
     role: "Associate Software Engineer (Instructional)",
     location: "Remote, India",
     period: "Oct 2021 — Jan 2023",
@@ -148,6 +177,7 @@ export const experience = [
   },
   {
     company: "Smashing Infolabs",
+    board: { code: "SMI", destination: "SMASHING", status: "LANDED" },
     role: "Full Stack Developer",
     location: "Indore, India",
     period: "Jul 2020 — Oct 2021",
@@ -362,6 +392,7 @@ export const projects: Project[] = [
     // Slug kept from the project's former name (Go SIEM Agent) so existing
     // links and search results to the case study keep resolving.
     slug: "go-siem-agent-llm-classifier",
+    board: { code: "CW 01", destination: "CASEWRIGHT", status: "DEPARTED" },
     title: "Casewright — Local-first AI Security Analyst",
     category: "Security",
     year: "2026",
@@ -395,6 +426,7 @@ export const projects: Project[] = [
   },
   {
     slug: "threat-rag",
+    board: { code: "TR 02", destination: "THREATRAG", status: "DEPARTED" },
     title: "ThreatRAG — Agentic Threat Intelligence RAG",
     category: "Security",
     year: "2026",
@@ -428,6 +460,7 @@ export const projects: Project[] = [
   },
   {
     slug: "file-ingestion-parser",
+    board: { code: "FI 03", destination: "FILE INGEST", status: "DEPARTED" },
     title: "Enterprise File Ingestion Platform",
     category: "Security",
     year: "2026",
@@ -461,6 +494,7 @@ export const projects: Project[] = [
   },
   {
     slug: "agentops-ai",
+    board: { code: "AO 04", destination: "AGENTOPS AI", status: "BOARDING" },
     title: "AgentOps AI — Local-first RAG & Agent Platform",
     category: "AI",
     year: "2026",
@@ -495,6 +529,7 @@ export const projects: Project[] = [
   },
   {
     slug: "production-api-delivery-stack",
+    board: { code: "PA 05", destination: "API DELIVERY", status: "DEPARTED" },
     title: "Production API Delivery System",
     category: "Backend",
     year: "2024",
@@ -527,6 +562,7 @@ export const projects: Project[] = [
   },
   {
     slug: "developer-learning-evaluation-platform",
+    board: { code: "DE 06", destination: "DEV EVAL", status: "DEPARTED" },
     title: "Developer Evaluation Platform",
     category: "Frontend",
     year: "2023",

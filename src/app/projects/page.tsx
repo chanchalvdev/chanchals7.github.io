@@ -55,7 +55,7 @@ export default function ProjectsPage() {
       <Navbar />
       <main>
         <section className="px-3 pt-6 sm:px-6">
-          <div className="tile mx-auto max-w-[82rem] p-7 sm:p-10">
+          <div className="tile mx-auto max-w-[70rem] p-7 sm:p-10">
             <Link
               href="/"
               className="inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition hover:text-ink"

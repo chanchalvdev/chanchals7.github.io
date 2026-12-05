@@ -60,6 +60,9 @@ jobs:
           # Set the repo variable LIVE_GITHUB_GRAPH=true once the
           # github-contributions Edge Function is deployed with its token.
           NEXT_PUBLIC_GITHUB_LIVE_ENABLED: ${{ vars.LIVE_GITHUB_GRAPH }}
+          # Set the repo variable VISIT_TRACKING_ENABLED=true once the
+          # track-visit Edge Function and its migration are deployed.
+          NEXT_PUBLIC_VISIT_TRACKING_ENABLED: ${{ vars.VISIT_TRACKING_ENABLED }}
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
 
       - name: Upload artifact

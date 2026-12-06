@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Martian_Mono } from "next/font/google";
+import { VisitTracker } from "@/components/analytics/visit-tracker";
 import { AskMe } from "@/components/chat/ask-me";
 import { JsonLd } from "@/components/seo/json-ld";
 import { profile } from "@/content/portfolio";
@@ -133,6 +134,7 @@ export default function RootLayout({
         <JsonLd data={graph(personSchema(), websiteSchema())} />
         {children}
         <AskMe />
+        <VisitTracker />
       </body>
     </html>
   );

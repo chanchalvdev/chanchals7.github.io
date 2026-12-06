@@ -56,6 +56,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
 # Optional: show the chat and comments (needs the Edge Functions deployed)
 NEXT_PUBLIC_ASK_ME_ENABLED=true
 NEXT_PUBLIC_COMMENTS_ENABLED=true
+NEXT_PUBLIC_VISIT_TRACKING_ENABLED=true
 
 # Optional: higher-quality GitHub contributions graph at build time
 GITHUB_TOKEN=<GitHub token>

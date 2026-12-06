@@ -16,6 +16,7 @@ import {
   Edit2,
   Eye,
   FileText,
+  Globe2,
   LogOut,
   MessageCircle,
   PenLine,
@@ -41,6 +42,8 @@ import { isAdminLoggedIn, adminLogout } from "@/lib/admin-auth";
 import { uploadBlogImage } from "@/lib/blog-images";
 import { triggerSiteDeploy } from "@/lib/deploy-trigger";
 import { RichEditor } from "@/components/blog/rich-editor";
+import { VisitorStats } from "@/components/analytics/visitor-stats";
+import { markOwnerBrowser } from "@/lib/visits";
 import { CommentModeration } from "@/components/blog/comment-moderation";
 import { writingTopics } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
@@ -569,12 +572,14 @@ export default function AdminPage() {
   const [editingPost, setEditingPost] = useState<StoredBlogPost | null>(null);
   const [blogs, setBlogs] = useState<StoredBlogPost[]>([]);
   const [pendingComments, setPendingComments] = useState(0);
+  const [section, setSection] = useState<"blog" | "visitors">("blog");
 
   useEffect(() => {
     setMounted(true);
     (async () => {
       const ok = await isAdminLoggedIn();
       if (!ok) { router.replace("/admin/login"); return; }
+      markOwnerBrowser();
       const data = await getBlogs();
       setBlogs(data.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()));
     })();
@@ -671,7 +676,7 @@ export default function AdminPage() {
             </div>
             <div>
               <p className="text-sm font-bold text-ink">Admin Panel</p>
-              <p className="text-xs text-ink/40">Blog management</p>
+              <p className="text-xs text-ink/40">{section === "blog" ? "Blog management" : "Visitor analytics"}</p>
             </div>
           </div>
 
@@ -695,6 +700,30 @@ export default function AdminPage() {
       </header>
 
       <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+        <nav aria-label="Admin sections" className="mb-8 flex w-fit gap-1 rounded-xl border border-ink/10 bg-surface p-1">
+          {([
+            { value: "blog", label: "Blog", icon: <FileText className="size-4" /> },
+            { value: "visitors", label: "Visitors", icon: <Globe2 className="size-4" /> },
+          ] as const).map((t) => (
+            <button
+              key={t.value}
+              onClick={() => setSection(t.value)}
+              aria-pressed={section === t.value}
+              className={cn(
+                "flex h-9 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition",
+                section === t.value ? "bg-ink text-page" : "text-ink/50 hover:text-ink",
+              )}
+            >
+              {t.icon}
+              {t.label}
+            </button>
+          ))}
+        </nav>
+
+        {section === "visitors" ? (
+          <VisitorStats />
+        ) : (
+          <>
         {/* Stats */}
         <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -733,6 +762,8 @@ export default function AdminPage() {
         />
 
         <CommentModeration onPendingChange={setPendingComments} />
+          </>
+        )}
       </main>
     </div>
   );

@@ -19,19 +19,20 @@ export const profile: PortfolioProfile = {
   twitter: "https://x.com/chanchalvdev",
   youtube: "https://www.youtube.com/@chanchalvdev",
   blog: "https://medium.com/@chanchalvdev",
-  // Drives the "Book a call" buttons in the navbar, hero and contact section.
+  // Drove the "Book a call" buttons (navbar, contact); those are commented out
+  // for now in favour of "Ask Chanchal". Kept so they can come back as-is.
   booking: BOOKING_URL,
   headline: "I build AI agents that ship — and keep them safe.",
   summary:
-    "AI Engineer with 6+ years turning unclear problems into production software. I work on-site at client locations with analysts, operators, and decision-makers to find the problem actually worth solving, then build the AI agents, backends, and interfaces that solve it. At CPX that means a multi-agent AI platform used daily by threat intelligence and incident response teams.",
+    "AI Engineer with 6+ years turning unclear problems into production software. I work on-site at client locations with analysts, operators, and decision-makers to find the problem actually worth solving, then build the AI agents, backends, and interfaces that solve it. At CPX that means a multi-agent AI platform used daily by teams across the organisation.",
   narrative:
     "The best requirements are never in the spec. I sit with the people doing the work, watch where their day breaks down, and turn vague asks into a working prototype in days. Then I stay through rollout, iterating with every stakeholder and hardening the system with guardrails, human review, and audit trails, until it's something they trust and use every day.",
 };
 
+/** Roles the hero sign flips between, in order. Keep each under ~26 characters. */
 export const heroRoles = [
   "AI Engineer",
   "Forward Deployed Engineer",
-  "Agentic AI Builder",
   "AI Security Engineer",
 ];
 
@@ -103,7 +104,7 @@ export const experience = [
     location: "Abu Dhabi, UAE",
     period: "Aug 2025 — Present",
     summary:
-      "Building a multi-tenant, multi-agent AI platform for threat intelligence and incident response teams, working directly with senior analysts and securing every agent with scoped tools, guardrails, and human review.",
+      "Building a multi-tenant, multi-agent AI platform used by teams across the organisation, working directly with the people who use it and securing every agent with scoped tools, guardrails, and human review.",
     highlights: [
       "Built multiple AI agents in Python with Agno and LangGraph for CTI and IR teams, covering threat actor profiling, MITRE ATT&CK TTP mapping, malware and vulnerability intelligence, and incident analysis. They cut senior analysts' analysis time and their dependency on L1 analysts.",
       "Designed a composable agent framework: agents built from reusable skills and scripts, connected to multiple MCP servers, each running with its own scoped tools and credentials to limit the damage of a prompt injection.",
@@ -193,11 +194,6 @@ export const experience = [
 ];
 
 export const education = [
-  {
-    school: "University of Colorado Boulder",
-    degree: "M.S. — Artificial Intelligence",
-    period: "Oct 2026 — Present",
-  },
   {
     school: "Shri G S Institute of Technology & Science",
     degree: "B.E. — Information Technology",
@@ -608,5 +604,5 @@ export const writingTopics = [
   { label: "Forward Deployed", blurb: "Embedding with teams and shipping on-site" },
   { label: "AI Security", blurb: "Securing agents, LLM apps and their data" },
   { label: "Case Studies", blurb: "Real systems, the decisions behind them" },
-  { label: "Research", blurb: "Papers, experiments and MS in AI notes" },
+  { label: "Research", blurb: "Papers, experiments and research notes" },
 ];

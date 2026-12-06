@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { BookCallButton } from "@/components/ui/book-call-button";
-import { LocalClock } from "@/components/ui/local-clock";
+// Book a call is retired for now; "Ask Chanchal" (the AI chat) replaces it.
+// import { BookCallButton } from "@/components/ui/book-call-button";
+import { AskChanchalButton } from "@/components/ui/ask-chanchal-button";
 
 const navLinks = [
   { label: "Work", href: "/#projects" },
@@ -50,10 +51,8 @@ export function Navbar() {
               </a>
             ))}
           </nav>
-          <span className="hidden font-mono text-xs text-ink sm:inline" aria-label="Local time in Abu Dhabi">
-            AUH <LocalClock /> GST
-          </span>
-          <BookCallButton className="hidden sm:inline-flex" />
+          {/* <BookCallButton className="hidden sm:inline-flex" /> */}
+          <AskChanchalButton />
           <button
             type="button"
             className="grid size-10 place-items-center rounded-full text-ink-soft transition hover:bg-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt md:hidden"
@@ -85,9 +84,10 @@ export function Navbar() {
                 </a>
               </li>
             ))}
-            <li className="pt-4">
+            {/* <li className="pt-4">
               <BookCallButton block onClick={() => setMenuOpen(false)} />
-            </li>
+            </li> */}
+            {/* Ask Chanchal is already in the bar above the menu at every width. */}
           </ul>
         </nav>
       )}

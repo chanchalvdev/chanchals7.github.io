@@ -3,77 +3,83 @@
 /* `dark:` follows the theme toggle (data-theme), not the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Departures design system: one night palette, warm off-white ink, amber as
-   the only accent (the colour of the flap board's live status).
-   The site is dark-only; the root carries data-theme="dark" so `dark:`
-   utilities still apply. Token names are kept from the old system so every
+/* Departures design system, Sand edition: desert-stone page, deep teal ink,
+   terracotta as the only accent; the flap board is teal tiles with cream
+   letters. Light-only. Token names are kept from the old system so every
    page (blog, admin, case studies, chat) re-skins without code changes.
-   - Text tokens (--ink*) are each >= 4.5:1 on --page and --surface.
-   - Tile tokens come in bg/fg pairs; "lime" is now the amber accent tile. */
+   - Text tokens (--ink*, --amber-accent) are each >= 4.5:1 on --page and --surface.
+   - Tile tokens come in bg/fg pairs; "lime" is the terracotta accent tile. */
 :root {
   --font-space: "Instrument Sans", system-ui, sans-serif;
   --font-ibm-mono: "Martian Mono", "SFMono-Regular", Menlo, monospace;
   --font-serif: "Instrument Sans", system-ui, sans-serif;
 
-  color-scheme: dark;
+  color-scheme: light;
 
-  --background: #0c0e11;
-  --foreground: #ede6d6;
-  --page: #0c0e11;
-  --surface: #14171b;
-  --surface-soft: #181b20;
-  --surface-warm: #1f2329;
-  --muted: #1f2329;
-  --border: rgba(237, 230, 214, 0.1);
+  --background: #e9e1d3;
+  --foreground: #18302e;
+  --page: #e9e1d3;
+  --surface: #f2ece1;
+  --surface-soft: #e0d7c6;
+  --surface-warm: #d9cfbc;
+  --muted: #ddd3c1;
+  --border: rgba(24, 48, 46, 0.14);
 
-  --ink: #ede6d6;
-  --ink-soft: #b3aea3;
-  --ink-faint: #8e9196;
+  --ink: #18302e;
+  --ink-soft: #3c4a46;
+  --ink-faint: #555a54;
 
-  --border-control: rgba(237, 230, 214, 0.38);
+  --border-control: rgba(24, 48, 46, 0.4);
 
-  --amber-accent: #f4b43a;
-  --signal: #8fd6a4;
-  --cobalt: #f4b43a;
-  --cobalt-light: rgba(244, 180, 58, 0.12);
-  --amber: #f4b43a;
-  --coral: #f2867a;
-  --coral-light: rgba(242, 134, 122, 0.12);
-  --lime: #f4b43a;
-  --lime-light: rgba(244, 180, 58, 0.12);
-  --violet: #c9b8ff;
+  --amber-accent: #a3461f;
+  --signal: #2f7a52;
+  --cobalt: #a3461f;
+  --cobalt-light: rgba(163, 70, 31, 0.1);
+  --amber: #a3461f;
+  --coral: #b0402f;
+  --coral-light: rgba(176, 64, 47, 0.1);
+  --lime: #a3461f;
+  --lime-light: rgba(163, 70, 31, 0.1);
+  --violet: #5b4ba8;
 
-  --tile-lime-bg: #f4b43a;
-  --tile-lime-fg: #0c0e11;
-  --tile-lav-bg: #181b20;
-  --tile-lav-fg: #ede6d6;
-  --tile-peach-bg: #181b20;
-  --tile-peach-fg: #ede6d6;
-  --tile-sky-bg: #181b20;
-  --tile-sky-fg: #ede6d6;
-  --tile-ink-bg: #1f2329;
-  --tile-ink-fg: #ede6d6;
-  --tile-ink-soft: #a9a59c;
-  --tile-ink-raised: #272c33;
+  --tile-lime-bg: #a3461f;
+  --tile-lime-fg: #fbf5ea;
+  --tile-lav-bg: #f2ece1;
+  --tile-lav-fg: #18302e;
+  --tile-peach-bg: #f2ece1;
+  --tile-peach-fg: #18302e;
+  --tile-sky-bg: #f2ece1;
+  --tile-sky-fg: #18302e;
+  --tile-ink-bg: #18302e;
+  --tile-ink-fg: #f1e9da;
+  --tile-ink-soft: #b9c2bc;
+  --tile-ink-raised: #22403d;
 
-  --gh-1: #3a2f17;
-  --gh-2: #6b5120;
-  --gh-3: #b07f27;
-  --gh-4: #f4b43a;
+  /* Flap board */
+  --flap-top: #21403d;
+  --flap-bottom: #1a3532;
+  --flap-ink: #f1e9da;
+  --flap-split: #0e201e;
+  --flap-live: #f0a27f;
 
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-lift: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --shadow-float: 0 18px 50px rgba(0, 0, 0, 0.6);
-  --shadow-portrait: 0 20px 50px rgba(0, 0, 0, 0.5);
-  --shadow-cobalt: 0 8px 24px rgba(244, 180, 58, 0.15);
+  --gh-1: #e3c7ae;
+  --gh-2: #d0936f;
+  --gh-3: #b8633b;
+  --gh-4: #8a3716;
+
+  --shadow-soft: 0 1px 2px rgba(24, 48, 46, 0.08);
+  --shadow-lift: 0 10px 30px rgba(24, 48, 46, 0.1);
+  --shadow-float: 0 18px 50px rgba(24, 48, 46, 0.14);
+  --shadow-portrait: 0 20px 50px rgba(24, 48, 46, 0.14);
+  --shadow-cobalt: 0 8px 24px rgba(163, 70, 31, 0.15);
 }
 
 @theme {
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-lift: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --shadow-float: 0 18px 50px rgba(0, 0, 0, 0.6);
-  --shadow-portrait: 0 20px 50px rgba(0, 0, 0, 0.5);
-  --shadow-cobalt: 0 8px 24px rgba(244, 180, 58, 0.15);
+  --shadow-soft: 0 1px 2px rgba(24, 48, 46, 0.08);
+  --shadow-lift: 0 10px 30px rgba(24, 48, 46, 0.1);
+  --shadow-float: 0 18px 50px rgba(24, 48, 46, 0.14);
+  --shadow-portrait: 0 20px 50px rgba(24, 48, 46, 0.14);
+  --shadow-cobalt: 0 8px 24px rgba(163, 70, 31, 0.15);
 }
 
 @theme inline {
@@ -229,7 +235,7 @@ h1, h2, h3 {
 }
 
 .tile-hover:hover {
-  border-color: rgba(237, 230, 214, 0.28);
+  border-color: rgba(24, 48, 46, 0.32);
 }
 
 .tile-lime { background: var(--tile-lime-bg); color: var(--tile-lime-fg); border-color: transparent; }
@@ -258,7 +264,7 @@ h1, h2, h3 {
 }
 
 .card-hover:hover {
-  border-color: rgba(237, 230, 214, 0.28);
+  border-color: rgba(24, 48, 46, 0.32);
 }
 
 .chip {
@@ -513,12 +519,12 @@ h1, h2, h3 {
   }
 }
 
-/* ── Header surface ── solid night with a hairline, no frosted capsule. */
+/* ── Header surface ── solid sand with a hairline, no frosted capsule. */
 :root {
-  --glass-bg: rgba(12, 14, 17, 0.88);
-  --glass-bg-dense: rgba(12, 14, 17, 0.97);
+  --glass-bg: rgba(233, 225, 211, 0.9);
+  --glass-bg-dense: rgba(233, 225, 211, 0.97);
   --glass-edge: transparent;
-  --glass-rim: rgba(237, 230, 214, 0.1);
+  --glass-rim: rgba(24, 48, 46, 0.12);
   --glass-shadow: none;
   --glass-shadow-raised: none;
 }
@@ -542,7 +548,7 @@ h1, h2, h3 {
   .glass { background: var(--surface); }
 }
 
-/* ── Book a call ── plain amber pill */
+/* ── Book a call ── plain teal pill */
 .book-call {
   display: inline-flex;
   align-items: center;
@@ -550,8 +556,8 @@ h1, h2, h3 {
   min-height: 2.5rem;
   padding: 0 1rem;
   border-radius: 999px;
-  background: var(--amber-accent);
-  color: #0c0e11;
+  background: var(--ink);
+  color: var(--page);
   font-size: 0.875rem;
   font-weight: 600;
   transition: opacity 200ms ease;
@@ -612,10 +618,10 @@ h1, h2, h3 {
   place-items: center;
   width: var(--tw);
   height: calc(var(--fs) * 1.62);
-  border-radius: 2px;
-  background: linear-gradient(#1f2329 0 50%, #181b20 50%);
-  color: var(--ink);
-  font: 400 var(--fs) / 1 var(--font-ibm-mono);
+  border-radius: 3px;
+  background: linear-gradient(var(--flap-top) 0 50%, var(--flap-bottom) 50%);
+  color: var(--flap-ink);
+  font: 500 var(--fs) / 1 var(--font-ibm-mono);
 }
 
 .flap::after {
@@ -623,8 +629,8 @@ h1, h2, h3 {
   position: absolute;
   inset: 50% 0 auto;
   height: 1px;
-  background: var(--page);
-  opacity: 0.9;
+  background: var(--flap-split);
+  opacity: 0.6;
 }
 
 .flap.is-flipping {
@@ -636,7 +642,21 @@ h1, h2, h3 {
 }
 
 .board-row.is-warm .flap-status .flap {
-  color: var(--amber-accent);
+  color: var(--flap-live);
+}
+
+/* One-line summary under each row, aligned with the destination column. */
+.board-blurb {
+  max-width: 70ch;
+  padding-left: calc(9 * (var(--tw) + 2px) - 4px + var(--fs) * 2.2);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.board-row.is-open .board-blurb {
+  display: none;
 }
 
 .board-detail {
@@ -660,10 +680,222 @@ h1, h2, h3 {
 
 @media (max-width: 560px) {
   .board {
-    --fs: 10.5px;
+    --fs: 14px;
   }
 
-  .flap-code {
+  .flap-code,
+  .flap-status {
     display: none;
   }
+
+  .board-blurb {
+    padding-left: 0;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* ── Hero: overhead departure sign ── a teal sign panel with large flap
+   tiles for name and role, the statement printed beneath on the same panel. */
+.hero-sign {
+  container-type: inline-size;
+  --sign-pad: clamp(1.25rem, 3.5vw, 2.5rem);
+  --amber-accent: var(--flap-live);
+  --flap-top: #0d211f;
+  --flap-bottom: #091a18;
+  --flap-split: #000;
+  border-radius: 0.875rem;
+  background: var(--ink);
+  color: var(--flap-ink);
+  box-shadow: 0 24px 60px -30px rgba(24, 48, 46, 0.55);
+  overflow: hidden;
+}
+
+.hero-sign-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.85rem clamp(1.25rem, 3.5vw, 2.5rem);
+  border-bottom: 1px solid rgba(241, 233, 218, 0.12);
+  font: 500 0.75rem / 1 var(--font-ibm-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(241, 233, 218, 0.78);
+}
+
+.hero-sign-bar [lang="ar"] {
+  letter-spacing: 0;
+  font-family: var(--font-space);
+  font-size: 0.85rem;
+}
+
+.hero-sign-flaps {
+  container-type: inline-size;
+  /* The 14-tile name must fit the sign, which is narrower beside the reading rack. */
+  --fs: min(clamp(17px, 4.6vw, 52px), calc((100cqi - 2 * var(--sign-pad)) / 15));
+  --tw: calc(var(--fs) * 0.98);
+  display: grid;
+  gap: calc(var(--fs) * 0.3);
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
+}
+
+.hero-sign-flaps .flap-cell {
+  gap: max(2px, calc(var(--fs) * 0.06));
+}
+
+.hero-sign-flaps .flap {
+  border-radius: max(2px, calc(var(--fs) * 0.08));
+  box-shadow: inset 0 0 0 1px rgba(241, 233, 218, 0.05), 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Sized so the longest role (~26 tiles) always fits the sign's width. */
+.hero-sign-role {
+  --fs: min(clamp(14px, 2.6vw, 30px), calc(100cqi / 27.5));
+  --tw: calc(var(--fs) * 0.98);
+}
+
+.hero-sign-role .flap {
+  color: var(--flap-live);
+}
+
+.hero-sign-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 500 0.75rem / 1 var(--font-ibm-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(241, 233, 218, 0.85);
+}
+
+.hero-sign-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #7fd08a;
+  animation: sign-blink 1.6s steps(1, end) infinite;
+}
+
+@keyframes sign-blink {
+  50% { opacity: 0.25; }
+}
+
+.hero-sign-body {
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3.5vw, 2.5rem) clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 1px solid rgba(241, 233, 218, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sign-dot { animation: none; }
+}
+
+/* ── Hero: "In-flight reading" rack beside the sign ── */
+.hero-reading {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.hero-reading-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--ink);
+  color: var(--flap-ink);
+  font: 500 0.75rem / 1 var(--font-ibm-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-reading-bar h2 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.hero-reading-bar [lang="ar"] {
+  letter-spacing: 0;
+  font-family: var(--font-space);
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* Pinned to the rack's foot, above "All writing", whatever the post count. */
+.hero-reading-notice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink);
+  transition: background-color 0.15s;
+}
+
+.hero-reading-notice:hover {
+  background: var(--surface-soft);
+}
+
+.hero-reading-notice .hero-sign-dot {
+  flex: none;
+  transform: translateY(-0.05rem);
+}
+
+.hero-reading-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.hero-reading-more:hover {
+  background: var(--ink);
+  color: var(--page);
+}
+
+/* ── Footer: connecting flights (social links) ── */
+.connection {
+  display: block;
+  height: 100%;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.connection:hover,
+.connection:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--page);
+}
+
+.connection:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.connection-code {
+  --fs: 13px;
+  --tw: 15px;
+}
+
+.connection:hover .connection-code .flap,
+.connection:focus-visible .connection-code .flap {
+  color: var(--flap-live);
 }

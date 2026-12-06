@@ -96,10 +96,10 @@ export default async function Home() {
       <JsonLd data={graph(profilePageSchema(), faqSchema())} />
       <Navbar />
       <main>
-        <HomeHero />
+        <HomeHero posts={posts} />
         <WhatIDo />
         <DepartureBoard departures={departures} arrivals={arrivals} />
-        <WritingActivity posts={posts} contributions={contributions} latestShip={shipping[0]} />
+        <WritingActivity contributions={contributions} latestShip={shipping[0]} />
       </main>
       <Footer />
     </>

@@ -1,26 +1,84 @@
-import { experience, heroMetrics } from "@/content/portfolio";
+import { heroMetrics, heroRoles } from "@/content/portfolio";
+import type { StoredBlogPost } from "@/lib/blog-storage";
 import { FlapWord } from "@/components/home/flap-word";
+import { HeroReading } from "@/components/home/hero-reading";
+import { SignFlaps } from "@/components/home/sign-flaps";
+import { LocalClock } from "@/components/ui/local-clock";
 
-export function HomeHero() {
-  const current = experience[0];
-  const [years, countries] = heroMetrics;
+/**
+ * The hero is an overhead departure sign: name and role on split-flap tiles,
+ * the statement of work printed on the sign beneath them. The latest writing
+ * sits beside it on wide screens and below it on narrow ones.
+ */
+export function HomeHero({ posts }: { posts: StoredBlogPost[] }) {
+  const [years] = heroMetrics;
 
   return (
-    <section id="main" className="wrap pb-16 pt-20 sm:pt-24" aria-label="Introduction">
-      <h1 className="max-w-[20ch] text-[clamp(2.125rem,5vw,4.25rem)] font-medium leading-[1.08] tracking-[-0.025em] text-ink">
-        <span className="sr-only">Chanchal Verma, Forward Deployed AI Engineer: </span>
-        I build <FlapWord delay={250}>AI agents</FlapWord>, the <FlapWord delay={410}>backends</FlapWord> they run
-        on, and the <FlapWord delay={570}>interfaces</FlapWord> people use them through.
-      </h1>
-      <p className="mt-6 max-w-[34ch] text-[clamp(1.25rem,2vw,1.625rem)] leading-snug tracking-[-0.01em] text-ink">
-        On site with the analysts and operators who use them, from the first prototype to rollout.
-      </p>
-      <p className="mt-7 max-w-[52ch] text-[1.05rem] leading-relaxed text-ink-faint">
-        Forward Deployed AI Engineer in Abu Dhabi. <b className="font-medium text-ink">{years.value} years</b> in
-        production across <b className="font-medium text-ink">{countries.value.replaceAll(" · ", ", ")}</b>. Right
-        now: a multi-agent platform used daily by threat-intelligence and incident-response teams at{" "}
-        {current.company}.
-      </p>
+    <section
+      id="main"
+      className="wrap pb-16 pt-10 sm:pt-14"
+      aria-label="Introduction"
+    >
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,2.6fr)_minmax(0,1fr)]">
+        <div className="hero-sign">
+          <div className="hero-sign-bar">
+            <span>
+              Departures <span className="opacity-60">·</span>{" "}
+              <span lang="ar">المغادرة</span>
+            </span>
+            <span aria-label="Local time in Abu Dhabi">
+              AUH <LocalClock /> GST
+            </span>
+          </div>
+
+          <div className="hero-sign-flaps">
+            <SignFlaps text="Chanchal Verma" delay={150} />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <SignFlaps
+                text={heroRoles}
+                delay={650}
+                className="hero-sign-role"
+              />
+              <span className="hero-sign-status">
+                <span className="hero-sign-dot" aria-hidden="true" />
+                Now boarding · open to roles
+              </span>
+            </div>
+          </div>
+
+          <div className="hero-sign-body">
+            <h1 className="max-w-[24ch] text-[clamp(1.6rem,3.4vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.02em] text-balance">
+              <span className="sr-only">
+                Chanchal Verma, {heroRoles.join(", ")}:{" "}
+              </span>
+              I build <FlapWord delay={1100}>AI agents</FlapWord>, the{" "}
+              <FlapWord delay={1250}>backends</FlapWord> they run on, and the{" "}
+              <FlapWord delay={1400}>interfaces</FlapWord> people use them
+              through.
+            </h1>
+            <p className="mt-4 max-w-[46ch] text-[1.05rem] leading-relaxed opacity-80">
+              On site with the customers who use them, from the first prototype
+              to rollout.
+            </p>
+          </div>
+        </div>
+        <HeroReading posts={posts} />
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
+        <p className="max-w-[56ch] text-[1.05rem] leading-relaxed text-ink-faint">
+          AI Engineer.{" "}
+          <b className="font-medium text-ink">{years.value} years</b> in
+          production with teams across the globe. Right now: a multi-agent
+          platform used daily by teams across the organisation.
+        </p>
+        <a
+          href="#projects"
+          className="inline-flex min-h-11 items-center rounded-full border border-[var(--border-control)] px-5 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-page"
+        >
+          See the board ↓
+        </a>
+      </div>
     </section>
   );
 }

@@ -160,7 +160,7 @@ export function AskMe() {
           <span className="grid size-9 place-items-center rounded-xl bg-[var(--tile-lime-bg)] text-[var(--tile-lime-fg)]">
             <Sparkles className="size-4" aria-hidden="true" />
           </span>
-          Ask about me
+          Ask Chanchal
         </button>
       )}
 

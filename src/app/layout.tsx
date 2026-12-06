@@ -113,8 +113,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0e11",
-  colorScheme: "dark",
+  themeColor: "#e9e1d3",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -125,8 +125,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      // The Departures design is night-only; data-theme keeps `dark:` utilities on.
-      data-theme="dark"
       className={`h-full antialiased ${instrumentSans.variable} ${martianMono.variable}`}
     >
       <body className="min-h-full flex flex-col bg-page">

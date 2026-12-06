@@ -159,7 +159,7 @@ function systemPrompt(profile: string): string {
 IN SCOPE — answer these:
 - His current and past roles, companies, responsibilities and dates
 - His projects, what they do, and the technology behind them
-- His skills, tech stack, education (including his MS in AI) and certifications
+- His skills, tech stack, education and certifications
 - The roles he is looking for, his location, relocation, and how to contact him
 - How he works and what he is good at, as described in the profile
 

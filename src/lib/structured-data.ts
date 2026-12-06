@@ -129,7 +129,7 @@ export function faqSchema() {
     ],
     [
       "What does Chanchal Verma do?",
-      "He turns real-world problems into shipped AI products: agentic systems and RAG pipelines, the Python and Go backends behind them, and the React interfaces people use them through. At CPX he builds a multi-tenant, multi-agent AI platform used by threat intelligence and incident response teams, secured with scoped tools, guardrails, and human-in-the-loop review.",
+      "He turns real-world problems into shipped AI products: agentic systems and RAG pipelines, the Python and Go backends behind them, and the React interfaces people use them through. At CPX he builds a multi-tenant, multi-agent AI platform used by teams across the organisation, secured with scoped tools, guardrails, and human-in-the-loop review.",
     ],
     [
       "What technologies does Chanchal Verma work with?",

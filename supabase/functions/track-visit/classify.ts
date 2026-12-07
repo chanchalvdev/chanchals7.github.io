@@ -54,3 +54,35 @@ export function cleanPlace(raw: string | null): string | null {
   text = text.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 80);
   return text || null;
 }
+
+export interface Geo {
+  country: string | null;
+  region: string | null;
+  city: string | null;
+}
+
+export const NO_GEO: Geo = { country: null, region: null, city: null };
+
+/** Private, loopback and link-local addresses can't be located. */
+export function isPublicIp(ip: string): boolean {
+  if (!ip || ip === "unknown") return false;
+  if (/^(10\.|127\.|0\.|169\.254\.|192\.168\.)/.test(ip)) return false;
+  if (/^172\.(1[6-9]|2\d|3[01])\./.test(ip)) return false;
+  if (/^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(ip)) return false;
+  const v6 = ip.toLowerCase();
+  if (v6 === "::1" || v6.startsWith("fc") || v6.startsWith("fd") || v6.startsWith("fe80")) return false;
+  return /^[0-9a-f:.]+$/i.test(ip);
+}
+
+/** Reads an ipinfo.io (`country`) or ipwho.is (`country_code`) JSON reply. */
+export function parseGeo(data: unknown): Geo {
+  if (!data || typeof data !== "object") return NO_GEO;
+  const d = data as Record<string, unknown>;
+  if (d.success === false || d.bogon === true) return NO_GEO;
+  const str = (v: unknown) => (typeof v === "string" ? v : null);
+  return {
+    country: cleanCountry(str(d.country_code) ?? str(d.country)),
+    region: cleanPlace(str(d.region)),
+    city: cleanPlace(str(d.city)),
+  };
+}

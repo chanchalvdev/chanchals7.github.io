@@ -23,14 +23,25 @@
 //   SITE_URL          — defaults to "https://chanchalverma.dev"
 //   VISITS_SALT       — salt for the visitor hash
 //   VISITS_HOURLY_MAX — defaults to 500 recorded visits/hour overall
+//   IPINFO_TOKEN      — ipinfo.io token for the location lookup (free plan:
+//                       50k lookups/month). Without it, ipwho.is is used.
+//
+// Location: Supabase doesn't forward Cloudflare's geo headers to functions,
+// so the visitor's IP is looked up once (ipinfo.io or ipwho.is) to get the
+// country, region and city. The IP is sent to that service for the lookup
+// only; it is never stored here.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import {
+  type Geo,
+  NO_GEO,
   cleanCountry,
   cleanPath,
   cleanPlace,
   deviceFromUserAgent,
   isBot,
+  isPublicIp,
+  parseGeo,
   referrerHost,
 } from "./classify.ts";
 
@@ -53,6 +64,34 @@ const supabase = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   { auth: { persistSession: false } },
 );
+
+const IPINFO_TOKEN = Deno.env.get("IPINFO_TOKEN") ?? "";
+
+// One lookup per IP per hour per function instance; reloads and page-to-page
+// navigation don't repeat it.
+const geoCache = new Map<string, { geo: Geo; until: number }>();
+
+async function lookupGeo(ip: string): Promise<Geo> {
+  if (!isPublicIp(ip)) return NO_GEO;
+  const hit = geoCache.get(ip);
+  if (hit && hit.until > Date.now()) return hit.geo;
+
+  const url = IPINFO_TOKEN
+    ? `https://ipinfo.io/${encodeURIComponent(ip)}/json?token=${IPINFO_TOKEN}`
+    : `https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country_code,region,city`;
+  let geo = NO_GEO;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(2000) });
+    if (res.ok) geo = parseGeo(await res.json());
+    else console.warn("Geo lookup failed:", res.status);
+  } catch (err) {
+    console.warn("Geo lookup failed:", (err as Error).message);
+  }
+
+  if (geoCache.size > 1000) geoCache.clear();
+  geoCache.set(ip, { geo, until: Date.now() + 60 * 60 * 1000 });
+  return geo;
+}
 
 // Same visitor, same UTC day → same hash. Tomorrow it changes, so the table
 // can count unique visitors per day but can't track anyone over time.
@@ -93,13 +132,21 @@ Deno.serve(async (req) => {
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
 
-  // Geo comes from Cloudflare's headers in front of Supabase's edge. City and
-  // region are only present when the edge provides them.
+  // Prefer edge geo headers if they're ever present; otherwise look the IP up.
+  const headerCountry = cleanCountry(req.headers.get("cf-ipcountry"));
+  const geo: Geo = headerCountry
+    ? {
+      country: headerCountry,
+      region: cleanPlace(req.headers.get("cf-region")),
+      city: cleanPlace(req.headers.get("cf-ipcity")),
+    }
+    : await lookupGeo(ip);
+
   const { error } = await supabase.rpc("site_visit_record", {
     p_path: path,
-    p_country: cleanCountry(req.headers.get("cf-ipcountry")),
-    p_region: cleanPlace(req.headers.get("cf-region")),
-    p_city: cleanPlace(req.headers.get("cf-ipcity")),
+    p_country: geo.country,
+    p_region: geo.region,
+    p_city: geo.city,
     p_referrer_host: referrerHost(input?.referrer, SITE_HOST),
     p_device: deviceFromUserAgent(userAgent),
     p_visitor_hash: await visitorHash(ip, userAgent),

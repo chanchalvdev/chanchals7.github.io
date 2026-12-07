@@ -24,6 +24,13 @@ export type PortfolioProfile = {
   narrative: string;
 };
 
+/** One row on the home page split-flap board. Codes and destinations are short so they fit the tiles. */
+export type BoardEntry = {
+  code: string;
+  destination: string;
+  status: string;
+};
+
 export type PortfolioMetric = {
   value: string;
   label: string;
@@ -54,6 +61,7 @@ export type PortfolioProject = {
   detailImage?: string;
   /** Enables the case-study page link and external source link on the card. */
   caseStudyReady?: boolean;
+  board?: BoardEntry;
   /** Client work under NDA — the card renders the name blurred and withheld. */
   confidential?: boolean;
 };

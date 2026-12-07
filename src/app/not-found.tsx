@@ -35,7 +35,7 @@ export default function NotFound() {
     <>
       <Navbar />
       <main className="px-3 pt-6 sm:px-6">
-        <div className="tile mx-auto flex min-h-[55vh] max-w-[82rem] flex-col items-center justify-center px-6 py-16 text-center">
+        <div className="tile mx-auto flex min-h-[55vh] max-w-[70rem] flex-col items-center justify-center px-6 py-16 text-center">
           <p className="lbl rounded-full bg-[var(--tile-lime-bg)] px-3 py-1 text-[var(--tile-lime-fg)]">404</p>
           <h1 className="text-display mt-5 text-4xl font-extrabold text-ink sm:text-6xl">Page not found</h1>
           <p className="mt-4 max-w-md text-ink-soft">The page you are looking for may have been moved or removed.</p>

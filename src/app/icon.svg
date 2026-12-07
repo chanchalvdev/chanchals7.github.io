@@ -1,7 +1,14 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chanchal Verma">
-  <rect width="512" height="512" rx="112" fill="#16151a"/>
-  <g fill="none" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 208.79 206.36 A 63.00 63.00 0 1 0 208.79 305.64" stroke="#f4f3ef"/>
-    <path d="M 289.00 161.00 L 363.00 351.00 L 437.00 161.00" stroke="#d8f36b"/>
+  <defs><clipPath id="tile"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#1a3532"/>
+    <rect width="512" height="256" fill="#21403d"/>
   </g>
+  <g transform="translate(0.00 0.00) scale(1.0)">
+    <g fill="none" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 208.79 206.36 A 63.00 63.00 0 1 0 208.79 305.64" stroke="#f1e9da"/>
+      <path d="M 289.00 161.00 L 363.00 351.00 L 437.00 161.00" stroke="#f0a27f"/>
+    </g>
+  </g>
+  <rect y="251" width="512" height="10" fill="#0e201e"/>
 </svg>

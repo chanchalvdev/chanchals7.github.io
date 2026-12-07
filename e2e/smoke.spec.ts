@@ -9,7 +9,8 @@ test.describe("site smoke", () => {
 
   test("navigates to a project case study and back", async ({ page }) => {
     await page.goto("/projects/");
-    const firstCase = page.locator('a[href^="/projects/"]').first();
+    // Case-study links in the page body (the navbar also links to /projects/).
+    const firstCase = page.locator('main a[href^="/projects/"]').first();
     await firstCase.click();
     await expect(page).toHaveURL(/\/projects\/[a-z0-9-]+/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -19,7 +20,7 @@ test.describe("site smoke", () => {
 
   test("unknown URL shows the styled 404 page", async ({ page }) => {
     await page.goto("/this-page-does-not-exist/");
-    await expect(page.getByText("Page not found")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
     await page.getByRole("link", { name: /back home/i }).click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Chanchal Verma");
   });

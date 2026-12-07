@@ -166,7 +166,7 @@ export function BlogIndexClient() {
     <>
       <Navbar />
       <main className="px-3 pb-6 pt-6 sm:px-6">
-        <div className="mx-auto max-w-[82rem]">
+        <div className="mx-auto max-w-[70rem]">
           <div className="tile p-7 sm:p-10">
           <Link
             href="/"

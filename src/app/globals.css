@@ -3,116 +3,83 @@
 /* `dark:` follows the theme toggle (data-theme), not the OS setting. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Bento design system. Light is the base palette so the page is light before
-   any script runs; [data-theme="dark"] opts into night.
-   - Text tokens (--ink*) flip with the theme.
-   - Tile tokens (--tile-*) come in bg/fg pairs so text on a coloured tile is
-     always AA, whichever theme is active. Lime is the signature accent and
-     keeps dark text in both themes. */
+/* Departures design system, Sand edition: desert-stone page, deep teal ink,
+   terracotta as the only accent; the flap board is teal tiles with cream
+   letters. Light-only. Token names are kept from the old system so every
+   page (blog, admin, case studies, chat) re-skins without code changes.
+   - Text tokens (--ink*, --amber-accent) are each >= 4.5:1 on --page and --surface.
+   - Tile tokens come in bg/fg pairs; "lime" is the terracotta accent tile. */
 :root {
-  --font-space: "Bricolage Grotesque", "Geist", "Segoe UI", system-ui, sans-serif;
-  --font-ibm-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-space: "Instrument Sans", system-ui, sans-serif;
+  --font-ibm-mono: "Martian Mono", "SFMono-Regular", Menlo, monospace;
+  --font-serif: "Instrument Sans", system-ui, sans-serif;
 
-  --background: #e4e2dc;
-  --foreground: #16151a;
-  --page: #ecebe6;
-  --surface: #ffffff;
-  --surface-soft: #f4f3ef;
-  --surface-warm: #e9e8e2;
-  --muted: #e9e8e2;
-  --border: rgba(22, 21, 26, 0.08);
+  color-scheme: light;
 
-  /* Ink scale. Three text levels, each >= 4.5:1 on page and surface. */
-  --ink: #16151a;
-  --ink-soft: #55535c;
-  --ink-faint: #64626b;
+  --background: #e9e1d3;
+  --foreground: #18302e;
+  --page: #e9e1d3;
+  --surface: #f2ece1;
+  --surface-soft: #e0d7c6;
+  --surface-warm: #d9cfbc;
+  --muted: #ddd3c1;
+  --border: rgba(24, 48, 46, 0.14);
 
-  /* Boundary for form controls (>= 3:1, WCAG 1.4.11). */
-  --border-control: rgba(22, 21, 26, 0.45);
+  --ink: #18302e;
+  --ink-soft: #3c4a46;
+  --ink-faint: #555a54;
 
-  --signal: #1d7a3a;
-  --cobalt: #4c3fd0;
-  --cobalt-light: rgba(76, 63, 208, 0.09);
-  --amber: #9a5b00;
-  --coral: #be123c;
-  --coral-light: rgba(190, 18, 60, 0.08);
-  --lime: #4d7c0f;
-  --lime-light: rgba(77, 124, 15, 0.08);
-  --violet: #6d28d9;
+  --border-control: rgba(24, 48, 46, 0.4);
 
-  --tile-lime-bg: #d8f36b;
-  --tile-lime-fg: #16151a;
-  --tile-lav-bg: #cdc6ff;
-  --tile-lav-fg: #1d1940;
-  --tile-peach-bg: #ffd2b8;
-  --tile-peach-fg: #3a1c0c;
-  --tile-sky-bg: #c4e4ff;
-  --tile-sky-fg: #0f2a40;
-  --tile-ink-bg: #16151a;
-  --tile-ink-fg: #f4f3ef;
-  --tile-ink-soft: #b0aeb8;
-  --tile-ink-raised: #26252c;
+  --amber-accent: #a3461f;
+  --signal: #2f7a52;
+  --cobalt: #a3461f;
+  --cobalt-light: rgba(163, 70, 31, 0.1);
+  --amber: #a3461f;
+  --coral: #b0402f;
+  --coral-light: rgba(176, 64, 47, 0.1);
+  --lime: #a3461f;
+  --lime-light: rgba(163, 70, 31, 0.1);
+  --violet: #5b4ba8;
 
-  --gh-1: #e6f7a6;
-  --gh-2: #c5e94a;
-  --gh-3: #86b015;
-  --gh-4: #4d7012;
-}
+  --tile-lime-bg: #a3461f;
+  --tile-lime-fg: #fbf5ea;
+  --tile-lav-bg: #f2ece1;
+  --tile-lav-fg: #18302e;
+  --tile-peach-bg: #f2ece1;
+  --tile-peach-fg: #18302e;
+  --tile-sky-bg: #f2ece1;
+  --tile-sky-fg: #18302e;
+  --tile-ink-bg: #18302e;
+  --tile-ink-fg: #f1e9da;
+  --tile-ink-soft: #b9c2bc;
+  --tile-ink-raised: #22403d;
 
-[data-theme="dark"] {
-  --background: #0c0c0e;
-  --foreground: #f4f4f5;
-  --page: #0a0a0c;
-  --surface: #161619;
-  --surface-soft: #1d1d21;
-  --surface-warm: #242429;
-  --muted: #242429;
-  --border: rgba(255, 255, 255, 0.08);
-  --ink: #f4f4f5;
-  --ink-soft: #b4b2bb;
-  --ink-faint: #9b99a3;
-  --border-control: rgba(255, 255, 255, 0.35);
-  --signal: #8ee0a9;
-  --cobalt: #b3aaff;
-  --cobalt-light: rgba(179, 170, 255, 0.12);
-  --amber: #f5c065;
-  --coral: #fb7185;
-  --coral-light: rgba(251, 113, 133, 0.1);
-  --lime: #d8f36b;
-  --lime-light: rgba(216, 243, 107, 0.1);
-  --violet: #c4b5fd;
+  /* Flap board */
+  --flap-top: #21403d;
+  --flap-bottom: #1a3532;
+  --flap-ink: #f1e9da;
+  --flap-split: #0e201e;
+  --flap-live: #f0a27f;
 
-  --tile-lav-bg: #25213f;
-  --tile-lav-fg: #e3dfff;
-  --tile-peach-bg: #33221a;
-  --tile-peach-fg: #ffdcc8;
-  --tile-sky-bg: #142636;
-  --tile-sky-fg: #d3ebff;
-  /* Lifted off --page so ink tiles and buttons stay visible in dark mode. */
-  --tile-ink-bg: #1f1f24;
-  --tile-ink-fg: #f4f4f5;
-  --tile-ink-soft: #a3a1ab;
-  --tile-ink-raised: #2b2b31;
+  --gh-1: #e3c7ae;
+  --gh-2: #d0936f;
+  --gh-3: #b8633b;
+  --gh-4: #8a3716;
 
-  --gh-1: #3b4a14;
-  --gh-2: #66801c;
-  --gh-3: #a2c932;
-  --gh-4: #d8f36b;
-
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-lift: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --shadow-float: 0 18px 50px rgba(0, 0, 0, 0.6);
-  --shadow-portrait: 0 20px 50px rgba(0, 0, 0, 0.5);
-  --shadow-cobalt: 0 8px 24px rgba(179, 170, 255, 0.15);
+  --shadow-soft: 0 1px 2px rgba(24, 48, 46, 0.08);
+  --shadow-lift: 0 10px 30px rgba(24, 48, 46, 0.1);
+  --shadow-float: 0 18px 50px rgba(24, 48, 46, 0.14);
+  --shadow-portrait: 0 20px 50px rgba(24, 48, 46, 0.14);
+  --shadow-cobalt: 0 8px 24px rgba(163, 70, 31, 0.15);
 }
 
 @theme {
-  --shadow-soft: 0 1px 2px rgba(22, 21, 26, 0.04);
-  --shadow-lift: 0 12px 30px rgba(22, 21, 26, 0.08);
-  --shadow-float: 0 18px 50px rgba(22, 21, 26, 0.16);
-  --shadow-portrait: 0 20px 50px rgba(22, 21, 26, 0.14);
-  --shadow-cobalt: 0 8px 24px rgba(76, 63, 208, 0.18);
+  --shadow-soft: 0 1px 2px rgba(24, 48, 46, 0.08);
+  --shadow-lift: 0 10px 30px rgba(24, 48, 46, 0.1);
+  --shadow-float: 0 18px 50px rgba(24, 48, 46, 0.14);
+  --shadow-portrait: 0 20px 50px rgba(24, 48, 46, 0.14);
+  --shadow-cobalt: 0 8px 24px rgba(163, 70, 31, 0.15);
 }
 
 @theme inline {
@@ -211,7 +178,7 @@ select {
 .container-shell {
   margin-inline: auto;
   width: 100%;
-  max-width: 82rem;
+  max-width: 70rem;
 }
 
 .section-band {
@@ -230,31 +197,24 @@ select {
 
 .text-display {
   font-family: var(--font-space), sans-serif;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 h1, h2, h3 {
   font-family: var(--font-space), sans-serif;
+  font-weight: 500;
   letter-spacing: -0.025em;
 }
 
-/* Editorial accent: one italic serif word inside a grotesk headline */
+/* Accent word inside a headline: amber, same face. */
 .serif-accent {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  color: var(--amber-accent);
 }
 
-/* Lime highlighter pill behind a word */
 .mark-lime {
-  display: inline-block;
-  border-radius: 0.3em;
-  background: var(--tile-lime-bg);
-  color: var(--tile-lime-fg);
-  padding: 0 0.2em 0.06em;
-  transform: rotate(-2deg);
+  color: var(--amber-accent);
 }
 
 .gradient-text {
@@ -265,7 +225,7 @@ h1, h2, h3 {
 .tile {
   position: relative;
   overflow: hidden;
-  border-radius: 1.75rem;
+  border-radius: 0.75rem;
   background: var(--surface);
   border: 1px solid var(--border);
 }
@@ -275,8 +235,7 @@ h1, h2, h3 {
 }
 
 .tile-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
+  border-color: rgba(24, 48, 46, 0.32);
 }
 
 .tile-lime { background: var(--tile-lime-bg); color: var(--tile-lime-fg); border-color: transparent; }
@@ -296,7 +255,7 @@ h1, h2, h3 {
 /* Legacy alias used by secondary pages */
 .card {
   border: 1px solid var(--border);
-  border-radius: 1.5rem;
+  border-radius: 0.75rem;
   background: var(--surface);
 }
 
@@ -305,8 +264,7 @@ h1, h2, h3 {
 }
 
 .card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
+  border-color: rgba(24, 48, 46, 0.32);
 }
 
 .chip {
@@ -561,26 +519,14 @@ h1, h2, h3 {
   }
 }
 
-/* ── Glass navbar ──
-   Frosted capsule in the Apple vein: translucent surface, saturate+blur on
-   what scrolls beneath, a hairline highlight along the top edge, and a soft
-   shadow that deepens once the page has scrolled. */
+/* ── Header surface ── solid sand with a hairline, no frosted capsule. */
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-bg-dense: rgba(255, 255, 255, 0.88);
-  --glass-edge: rgba(255, 255, 255, 0.7);
-  --glass-rim: rgba(22, 21, 26, 0.07);
-  --glass-shadow: 0 1px 1px rgba(22, 21, 26, 0.03), 0 8px 28px rgba(22, 21, 26, 0.07);
-  --glass-shadow-raised: 0 1px 1px rgba(22, 21, 26, 0.04), 0 14px 40px rgba(22, 21, 26, 0.13);
-}
-
-[data-theme="dark"] {
-  --glass-bg: rgba(28, 28, 32, 0.66);
-  --glass-bg-dense: rgba(28, 28, 32, 0.86);
-  --glass-edge: rgba(255, 255, 255, 0.12);
-  --glass-rim: rgba(255, 255, 255, 0.07);
-  --glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.35);
-  --glass-shadow-raised: 0 1px 1px rgba(0, 0, 0, 0.35), 0 14px 40px rgba(0, 0, 0, 0.55);
+  --glass-bg: rgba(233, 225, 211, 0.9);
+  --glass-bg-dense: rgba(233, 225, 211, 0.97);
+  --glass-edge: transparent;
+  --glass-rim: rgba(24, 48, 46, 0.12);
+  --glass-shadow: none;
+  --glass-shadow-raised: none;
 }
 
 .glass {
@@ -602,98 +548,35 @@ h1, h2, h3 {
   .glass { background: var(--surface); }
 }
 
-/* ── Book a call ── lime pill with a tear-off calendar page */
+/* ── Book a call ── plain teal pill */
 .book-call {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  height: 2.5rem;
-  padding: 0 0.85rem 0 0.3rem;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
   border-radius: 999px;
-  background: var(--tile-lime-bg);
-  color: var(--tile-lime-fg);
+  background: var(--ink);
+  color: var(--page);
   font-size: 0.875rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 10px color-mix(in srgb, var(--tile-lime-bg) 45%, transparent);
-  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 250ms ease;
+  font-weight: 600;
+  transition: opacity 200ms ease;
 }
 
 .book-call:hover {
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px color-mix(in srgb, var(--tile-lime-bg) 60%, transparent);
+  opacity: 0.88;
 }
 
 .book-call:focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
 .book-call-block {
   display: flex;
   width: 100%;
-  height: 3.25rem;
-  padding-right: 1rem;
-  border-radius: 1rem;
-}
-
-.cal-page {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 1.85rem;
-  height: 2rem;
-  overflow: visible;
-  border-radius: 0.45rem;
-  background: #fff;
-  color: #16151a;
-  box-shadow: 0 1px 0 rgba(22, 21, 26, 0.18), 0 2px 4px rgba(22, 21, 26, 0.12);
-  transform-origin: 50% 0;
-  transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* A second page peeking underneath, so the glyph reads as a pad */
-.cal-page::after {
-  content: "";
-  position: absolute;
-  inset: 3px 2px -3px;
-  z-index: -1;
-  border-radius: 0.45rem;
-  background: rgba(255, 255, 255, 0.6);
-}
-
-.cal-page-head {
-  display: block;
-  border-radius: 0.45rem 0.45rem 0 0;
-  background: #16151a;
-  color: var(--tile-lime-bg);
-  font-family: var(--font-ibm-mono);
-  font-size: 0.5rem;
-  font-weight: 700;
-  line-height: 0.7rem;
-  letter-spacing: 0.06em;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.cal-page-day {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  font-size: 0.85rem;
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-/* "Slots open" */
-.cal-page-dot {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: #22a74a;
-  box-shadow: 0 0 0 2px var(--tile-lime-bg);
+  min-height: 3.25rem;
+  border-radius: 0.75rem;
 }
 
 .book-call-arrow {
@@ -704,12 +587,315 @@ h1, h2, h3 {
   transform: translate(2px, -2px);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .book-call:hover .cal-page {
-    transform: rotate(-8deg) translateY(-1px);
+/* ── Home: Departures ──────────────────────────────────────────────── */
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72.5rem;
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+
+.hairline {
+  border-top: 1px solid var(--border);
+}
+
+/* Split-flap tiles. --fs is the glyph size; every tile is one glyph wide. */
+.board {
+  --fs: clamp(12px, 1.45vw, 19px);
+  --tw: calc(var(--fs) * 0.98);
+}
+
+.flap-cell {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+
+.flap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--tw);
+  height: calc(var(--fs) * 1.62);
+  border-radius: 3px;
+  background: linear-gradient(var(--flap-top) 0 50%, var(--flap-bottom) 50%);
+  color: var(--flap-ink);
+  font: 500 var(--fs) / 1 var(--font-ibm-mono);
+}
+
+.flap::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--flap-split);
+  opacity: 0.6;
+}
+
+.flap.is-flipping {
+  animation: flap-turn 0.11s ease-in;
+}
+
+@keyframes flap-turn {
+  50% { transform: scaleY(0.15); }
+}
+
+.board-row.is-warm .flap-status .flap {
+  color: var(--flap-live);
+}
+
+/* One-line summary under each row, aligned with the destination column. */
+.board-blurb {
+  max-width: 70ch;
+  padding-left: calc(9 * (var(--tw) + 2px) - 4px + var(--fs) * 2.2);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.board-row.is-open .board-blurb {
+  display: none;
+}
+
+.board-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.board-row.is-open .board-detail {
+  grid-template-rows: 1fr;
+}
+
+.board-sign {
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms ease;
+}
+
+.board-row.is-open .board-sign {
+  transform: rotate(45deg);
+  color: var(--amber-accent);
+}
+
+@media (max-width: 560px) {
+  .board {
+    --fs: 14px;
   }
 
-  .cal-page-dot {
-    animation: pulse-dot 2.4s ease-in-out infinite;
+  .flap-code,
+  .flap-status {
+    display: none;
   }
+
+  .board-blurb {
+    padding-left: 0;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* ── Hero: overhead departure sign ── a teal sign panel with large flap
+   tiles for name and role, the statement printed beneath on the same panel. */
+.hero-sign {
+  container-type: inline-size;
+  --sign-pad: clamp(1.25rem, 3.5vw, 2.5rem);
+  --amber-accent: var(--flap-live);
+  --flap-top: #0d211f;
+  --flap-bottom: #091a18;
+  --flap-split: #000;
+  border-radius: 0.875rem;
+  background: var(--ink);
+  color: var(--flap-ink);
+  box-shadow: 0 24px 60px -30px rgba(24, 48, 46, 0.55);
+  overflow: hidden;
+}
+
+.hero-sign-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.85rem clamp(1.25rem, 3.5vw, 2.5rem);
+  border-bottom: 1px solid rgba(241, 233, 218, 0.12);
+  font: 500 0.75rem / 1 var(--font-ibm-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(241, 233, 218, 0.78);
+}
+
+.hero-sign-bar [lang="ar"] {
+  letter-spacing: 0;
+  font-family: var(--font-space);
+  font-size: 0.85rem;
+}
+
+.hero-sign-flaps {
+  container-type: inline-size;
+  /* The 14-tile name must fit the sign, which is narrower beside the reading rack. */
+  --fs: min(clamp(17px, 4.6vw, 52px), calc((100cqi - 2 * var(--sign-pad)) / 15));
+  --tw: calc(var(--fs) * 0.98);
+  display: grid;
+  gap: calc(var(--fs) * 0.3);
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
+}
+
+.hero-sign-flaps .flap-cell {
+  gap: max(2px, calc(var(--fs) * 0.06));
+}
+
+.hero-sign-flaps .flap {
+  border-radius: max(2px, calc(var(--fs) * 0.08));
+  box-shadow: inset 0 0 0 1px rgba(241, 233, 218, 0.05), 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Sized so the longest role (~26 tiles) always fits the sign's width. */
+.hero-sign-role {
+  --fs: min(clamp(14px, 2.6vw, 30px), calc(100cqi / 27.5));
+  --tw: calc(var(--fs) * 0.98);
+}
+
+.hero-sign-role .flap {
+  color: var(--flap-live);
+}
+
+.hero-sign-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 500 0.75rem / 1 var(--font-ibm-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(241, 233, 218, 0.85);
+}
+
+.hero-sign-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #7fd08a;
+  animation: sign-blink 1.6s steps(1, end) infinite;
+}
+
+@keyframes sign-blink {
+  50% { opacity: 0.25; }
+}
+
+.hero-sign-body {
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3.5vw, 2.5rem) clamp(1.75rem, 4vw, 2.75rem);
+  border-top: 1px solid rgba(241, 233, 218, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sign-dot { animation: none; }
+}
+
+/* ── Hero: "In-flight reading" rack beside the sign ── */
+.hero-reading {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.hero-reading-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--ink);
+  color: var(--flap-ink);
+  font: 500 0.75rem / 1 var(--font-ibm-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-reading-bar h2 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.hero-reading-bar [lang="ar"] {
+  letter-spacing: 0;
+  font-family: var(--font-space);
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* Pinned to the rack's foot, above "All writing", whatever the post count. */
+.hero-reading-notice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink);
+  transition: background-color 0.15s;
+}
+
+.hero-reading-notice:hover {
+  background: var(--surface-soft);
+}
+
+.hero-reading-notice .hero-sign-dot {
+  flex: none;
+  transform: translateY(-0.05rem);
+}
+
+.hero-reading-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.hero-reading-more:hover {
+  background: var(--ink);
+  color: var(--page);
+}
+
+/* ── Footer: connecting flights (social links) ── */
+.connection {
+  display: block;
+  height: 100%;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.connection:hover,
+.connection:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--page);
+}
+
+.connection:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.connection-code {
+  --fs: 13px;
+  --tw: 15px;
+}
+
+.connection:hover .connection-code .flap,
+.connection:focus-visible .connection-code .flap {
+  color: var(--flap-live);
 }

@@ -1,19 +1,54 @@
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
-import { ShippingStrip } from "@/components/layout/shipping-strip";
+import { DepartureBoard, type BoardRow } from "@/components/home/departure-board";
+import { HomeHero } from "@/components/home/home-hero";
+import { WhatIDo } from "@/components/home/what-i-do";
+import { WritingActivity } from "@/components/home/writing-activity";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ExperienceSection } from "@/components/sections/experience-section";
-import { HeroBento } from "@/components/sections/hero-bento";
-import { ProjectList } from "@/components/sections/project-list";
-import { SkillsSection } from "@/components/sections/skills-section";
-import { githubActivity, projects } from "@/content/portfolio";
+import { experience, githubActivity, projects } from "@/content/portfolio";
 import { getPublishedBlogs } from "@/lib/blog-storage";
 import { fetchGitHubContributions, fetchPublicContributions } from "@/lib/github";
 import { fetchShipEvents, type ShipEvent } from "@/lib/shipping";
 import { faqSchema, graph, profilePageSchema } from "@/lib/structured-data";
 
-// The hero features this project; the work grid lists the rest.
-const FLAGSHIP_SLUG = "go-siem-agent-llm-classifier";
+const LIVE = new Set(["BOARDING", "ON STAND"]);
+
+// Departures: the systems I built, best first.
+const departures: BoardRow[] = [...projects]
+  .filter((project) => project.board)
+  .sort((a, b) => Number(b.featured) - Number(a.featured) || b.sortScore - a.sortScore)
+  .map((project) => ({
+    key: project.slug,
+    year: project.year,
+    code: project.board!.code,
+    destination: project.board!.destination,
+    status: project.board!.status,
+    warm: LIVE.has(project.board!.status),
+    title: project.title.split(" — ")[0],
+    text: project.description,
+    meta: [
+      { label: "Stack", value: project.stack.join(" · ") },
+      { label: "Category", value: project.category },
+    ],
+    caseStudy: project.caseStudyReady ? `/projects/${project.slug}/` : undefined,
+    source: project.confidential ? undefined : project.links.github,
+  }));
+
+// Arrivals: the teams I embedded with, newest first.
+const arrivals: BoardRow[] = experience.map((job) => ({
+  key: job.company,
+  year: job.period.match(/\d{4}/)?.[0] ?? "",
+  code: job.board.code,
+  destination: job.board.destination,
+  status: job.board.status,
+  warm: LIVE.has(job.board.status),
+  title: `${job.company} · ${job.role}`,
+  text: job.summary,
+  meta: [
+    { label: "When", value: job.period },
+    { label: "Where", value: job.location },
+  ],
+}));
 
 // Build-time snapshots. Either can fail (no token locally, rate limits) —
 // the page must still build, so each degrades to "nothing to show".
@@ -60,23 +95,11 @@ export default async function Home() {
     <>
       <JsonLd data={graph(profilePageSchema(), faqSchema())} />
       <Navbar />
-      <div className="px-3 sm:px-6">
-        <ShippingStrip initial={shipping} />
-      </div>
       <main>
-        <HeroBento
-          flagshipSlug={FLAGSHIP_SLUG}
-          contributions={contributions}
-          latestShip={shipping[0]}
-          posts={posts}
-        />
-        <ProjectList
-          projects={projects.filter((project) => project.slug !== FLAGSHIP_SLUG)}
-          title="More things I've built"
-          continued
-        />
-        <ExperienceSection />
-        <SkillsSection />
+        <HomeHero posts={posts} />
+        <WhatIDo />
+        <DepartureBoard departures={departures} arrivals={arrivals} />
+        <WritingActivity contributions={contributions} latestShip={shipping[0]} />
       </main>
       <Footer />
     </>

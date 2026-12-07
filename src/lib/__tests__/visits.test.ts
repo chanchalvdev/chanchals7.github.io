@@ -5,6 +5,8 @@ import {
   cleanPlace,
   deviceFromUserAgent,
   isBot,
+  isPublicIp,
+  parseGeo,
   referrerHost,
 } from "../../../supabase/functions/track-visit/classify";
 import { countryFlag, fillDays } from "@/lib/visits";
@@ -79,5 +81,39 @@ describe("countryFlag", () => {
   it("maps codes to flag emoji", () => {
     expect(countryFlag("AE")).toBe("🇦🇪");
     expect(countryFlag(null)).toBe("🌐");
+  });
+});
+
+describe("isPublicIp", () => {
+  it("accepts public v4 and v6 addresses", () => {
+    expect(isPublicIp("94.200.10.1")).toBe(true);
+    expect(isPublicIp("2a02:4780:1:2::5")).toBe(true);
+  });
+  it("rejects private, loopback and junk", () => {
+    for (const ip of ["10.0.0.1", "192.168.1.4", "172.20.0.1", "127.0.0.1", "100.64.0.1", "::1", "fd00::1", "unknown", "", "evil/../x"]) {
+      expect(isPublicIp(ip)).toBe(false);
+    }
+  });
+});
+
+describe("parseGeo", () => {
+  it("reads ipwho.is replies", () => {
+    expect(parseGeo({ success: true, country_code: "AE", region: "Abu Dhabi", city: "Abu Dhabi" })).toEqual({
+      country: "AE",
+      region: "Abu Dhabi",
+      city: "Abu Dhabi",
+    });
+  });
+  it("reads ipinfo.io replies", () => {
+    expect(parseGeo({ ip: "1.2.3.4", city: "Mumbai", region: "Maharashtra", country: "IN" })).toEqual({
+      country: "IN",
+      region: "Maharashtra",
+      city: "Mumbai",
+    });
+  });
+  it("returns nothing for failures", () => {
+    expect(parseGeo({ success: false, message: "Reserved range" })).toEqual({ country: null, region: null, city: null });
+    expect(parseGeo({ bogon: true })).toEqual({ country: null, region: null, city: null });
+    expect(parseGeo(null)).toEqual({ country: null, region: null, city: null });
   });
 });

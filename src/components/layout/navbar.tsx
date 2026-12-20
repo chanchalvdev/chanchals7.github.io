@@ -80,7 +80,8 @@ export function Navbar() {
               );
             })}
           </nav>
-          <AskChanchalButton className="min-h-9 px-4 text-[0.8rem]" />
+          {/* Phones already have the floating chat launcher. */}
+          <AskChanchalButton className="hidden min-h-9 px-4 text-[0.8rem] sm:inline-flex" />
           <button
             type="button"
             className="grid size-10 place-items-center rounded-full text-ink-soft transition hover:bg-muted hover:text-ink md:hidden"

@@ -32,9 +32,11 @@ function sampleName(width: number, height: number, family: string) {
   g.font = `800 ${size}px ${family}`;
   const widest = Math.max(...lines.map((l) => g.measureText(l).width));
   size *= Math.min(1, (width * 0.9) / widest);
+  // Short viewports: keep the name clear of the hero copy below it.
+  size = Math.min(size, height * (narrow ? 0.17 : 0.19));
   g.font = `800 ${size}px ${family}`;
   const lineHeight = size * 0.92;
-  const top = height * (narrow ? 0.3 : 0.4) - ((lines.length - 1) * lineHeight) / 2;
+  const top = height * (narrow ? 0.3 : 0.38) - ((lines.length - 1) * lineHeight) / 2;
   lines.forEach((l, i) => g.fillText(l, width / 2, top + i * lineHeight));
   const img = g.getImageData(0, 0, off.width, off.height).data;
   const pts: number[] = [];
@@ -76,7 +78,7 @@ export function ParticleField({
 
     const ambient = density === "ambient";
     const small = matchMedia(`(max-width: ${NARROW}px)`).matches;
-    const N = ambient ? (small ? 500 : 1100) : small ? 1800 : 4600;
+    const N = ambient ? (small ? 500 : 1100) : small ? 2600 : 4600;
     const x = new Float32Array(N);
     const y = new Float32Array(N);
     const vx = new Float32Array(N);

@@ -156,6 +156,8 @@
   font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
+  /* clear of the floating chat launcher */
+  margin-bottom: 76px;
 }
 
 .cue span {
@@ -503,7 +505,8 @@
   align-self: end;
   justify-self: end;
   max-width: 34ch;
-  margin-bottom: 4vh;
+  /* clear of the floating chat launcher */
+  margin-bottom: max(4vh, 88px);
   text-align: right;
 }
 
@@ -601,6 +604,10 @@
   .heroFoot {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .cue {
+    display: none;
   }
 
   .claims {

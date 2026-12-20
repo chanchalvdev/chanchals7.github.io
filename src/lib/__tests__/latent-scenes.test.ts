@@ -86,18 +86,18 @@ describe("layoutScene", () => {
     const out = targets(4600);
     const levels = [0, 4, 0, 0, 0, 0, 0];
     layoutScene("activity", { ...base, levels, random: seeded() }, out);
-    const lit = Array.from(out.col).filter((c) => c === TONE.break).length;
+    const lit = Array.from(out.col).filter((c) => c === TONE.white).length;
     const empty = Array.from(out.col).slice(0, 60).filter((c) => c === TONE.dust).length;
     expect(lit).toBeGreaterThan(0);
     expect(empty).toBeGreaterThan(0);
   });
 
-  it("narrow screens stack the claim clusters vertically", () => {
+  it("narrow screens keep the claim clusters in one row below the heading", () => {
     const out = targets(900);
     layoutScene("claims", { ...base, width: 390, height: 844, random: seeded() }, out);
-    const xs = Array.from(out.tx).filter((_, i) => i % 9 !== 0);
-    const mean = xs.reduce((s, x) => s + x, 0) / xs.length;
-    expect(Math.abs(mean - 195)).toBeLessThan(20);
+    const ys = Array.from(out.ty).filter((_, i) => i % 9 !== 0);
+    const mean = ys.reduce((s, y) => s + y, 0) / ys.length;
+    expect(Math.abs(mean - 844 * 0.52)).toBeLessThan(15);
   });
 });
 

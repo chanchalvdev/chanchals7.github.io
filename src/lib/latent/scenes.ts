@@ -89,15 +89,15 @@ export function layoutScene(scene: Scene, input: SceneInput, out: Targets) {
     case "claims": {
       // Three clusters, one per claim, above the three columns of copy.
       const centres = narrow
-        ? [[0.5, 0.18], [0.5, 0.38], [0.5, 0.58]]
-        : [[0.2, 0.42], [0.5, 0.42], [0.8, 0.42]];
+        ? [[0.2, 0.52], [0.5, 0.52], [0.8, 0.52]]
+        : [[0.2, 0.5], [0.5, 0.5], [0.8, 0.5]];
       for (let i = 0; i < N; i++) {
         if (i % 9 === 0) {
           dust(i);
           continue;
         }
         const k = i % 3;
-        const r = m * (narrow ? 0.09 : 0.13) * Math.sqrt(rand());
+        const r = m * (narrow ? 0.12 : 0.13) * Math.sqrt(rand());
         const a = rand() * TAU;
         tx[i] = centres[k][0] * W + Math.cos(a) * r * 1.15;
         ty[i] = centres[k][1] * H + Math.sin(a) * r;
@@ -180,7 +180,8 @@ export function layoutScene(scene: Scene, input: SceneInput, out: Targets) {
     }
 
     case "activity": {
-      // The GitHub calendar, each day a clump whose size is its level.
+      // The GitHub calendar, each day a clump whose size is its level;
+      // the build ramp, busiest days burning white.
       const L = input.levels;
       const weeks = Math.ceil(L.length / 7) || 26;
       const gx = narrow ? W * 0.08 : W * 0.54;
@@ -205,7 +206,7 @@ export function layoutScene(scene: Scene, input: SceneInput, out: Targets) {
         const level = slots[s + 2];
         tx[i] = slots[s] + gauss() * cell * 0.18;
         ty[i] = slots[s + 1] + gauss() * cell * 0.18;
-        col[i] = level === 0 ? TONE.dust : level >= 3 ? TONE.break : level === 2 ? TONE.deploy : TONE.build;
+        col[i] = level === 0 ? TONE.dust : level >= 3 ? TONE.white : TONE.build;
       }
       return;
     }

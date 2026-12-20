@@ -606,3 +606,25 @@ export const writingTopics = [
   { label: "Case Studies", blurb: "Real systems, the decisions behind them" },
   { label: "Research", blurb: "Papers, experiments and research notes" },
 ];
+
+/**
+ * "Would love to have you here": what I'm doing right now, across the three
+ * things the site claims (build, deploy, break). Keep each to one sentence.
+ */
+export const nowDoing = [
+  {
+    kind: "Building",
+    where: "CPX, Abu Dhabi",
+    text: "A multi-agent CTI and IR platform used daily across the organisation, every agent scoped, guarded and audited.",
+  },
+  {
+    kind: "Researching",
+    where: "Agentic security",
+    text: "Prompt injection in tool-using agents, and how far scoped tools and credentials contain the damage.",
+  },
+  {
+    kind: "Shipping",
+    where: "AgentOps AI",
+    text: "A policy-gated agent harness with human approval, on top of a tenant-scoped RAG foundation running on local models.",
+  },
+];

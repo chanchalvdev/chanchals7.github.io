@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-// Book a call is retired for now; "Ask Chanchal" (the AI chat) replaces it.
-// import { BookCallButton } from "@/components/ui/book-call-button";
 import { AskChanchalButton } from "@/components/ui/ask-chanchal-button";
+import { LocalClock } from "@/components/ui/local-clock";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   { label: "Work", href: "/#projects" },
@@ -14,20 +15,35 @@ const navLinks = [
   { label: "Contact", href: "/#contact" },
 ];
 
+/** Section links are "current" on their route; hash links never are. */
+function isCurrent(pathname: string, href: string) {
+  return !href.includes("#") && pathname.startsWith(href.replace(/\/$/, ""));
+}
+
+/**
+ * Fixed top bar that fades into the field instead of sitting on a panel:
+ * the wordmark, Abu Dhabi coordinates and time, the main links and Ask.
+ */
 export function Navbar() {
+  const pathname = usePathname() ?? "/";
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!menuOpen) return;
-    function onKeyDown(event: KeyboardEvent) {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
-    }
+    };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
   return (
-    <header className="glass sticky top-0 z-50 border-x-0 border-t-0">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-page/95 via-page/70 to-transparent pb-8",
+        menuOpen && "bg-page pb-0",
+      )}
+    >
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-60 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-page"
@@ -35,27 +51,39 @@ export function Navbar() {
         Skip to content
       </a>
 
-      <div className="wrap flex items-center justify-between gap-4 py-3.5">
-        <Link
-          href="/"
-          className="text-[0.95rem] font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
-        >
-          Chanchal Verma
-        </Link>
+      <div className="flex items-center justify-between gap-4 px-[clamp(20px,4vw,56px)] pt-5">
+        <div className="flex items-baseline gap-5">
+          <Link href="/" className="font-display text-[0.9rem] font-semibold tracking-[-0.01em] text-ink">
+            chanchal<span className="text-break">.</span>verma
+          </Link>
+          <span className="hidden font-mono text-[0.7rem] tracking-[0.04em] text-ink-faint lg:inline">
+            24.45°N 54.38°E · <LocalClock />
+          </span>
+        </div>
 
         <div className="flex items-center gap-6">
           <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="text-sm text-ink-faint transition hover:text-ink">
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const current = isCurrent(pathname, link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={current ? "page" : undefined}
+                  className={cn(
+                    "font-mono text-[0.72rem] uppercase tracking-[0.1em] transition hover:text-ink",
+                    current ? "text-ink" : "text-ink-faint",
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
-          {/* <BookCallButton className="hidden sm:inline-flex" /> */}
-          <AskChanchalButton />
+          <AskChanchalButton className="min-h-9 px-4 text-[0.8rem]" />
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full text-ink-soft transition hover:bg-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt md:hidden"
+            className="grid size-10 place-items-center rounded-full text-ink-soft transition hover:bg-muted hover:text-ink md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-sections"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -70,24 +98,20 @@ export function Navbar() {
         <nav
           id="mobile-sections"
           aria-label="Main"
-          className="wrap max-h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-border pb-4 pt-2 md:hidden"
+          className="max-h-[calc(100svh-4.5rem)] overflow-y-auto border-b border-border px-5 pb-4 pt-3 md:hidden"
         >
           <ul>
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-12 items-center border-b border-border text-base text-ink"
+                  className="flex min-h-12 items-center border-b border-border font-display text-lg text-ink"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
-            {/* <li className="pt-4">
-              <BookCallButton block onClick={() => setMenuOpen(false)} />
-            </li> */}
-            {/* Ask Chanchal is already in the bar above the menu at every width. */}
           </ul>
         </nav>
       )}

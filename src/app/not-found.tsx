@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+import { PageShell } from "@/components/layout/page-shell";
 import { SheetLoader } from "@/components/ui/sheet-loader";
 
 export default function NotFound() {
@@ -32,23 +31,28 @@ export default function NotFound() {
   }
 
   return (
-    <>
-      <Navbar />
-      <main className="px-3 pt-6 sm:px-6">
-        <div className="tile mx-auto flex min-h-[55vh] max-w-[70rem] flex-col items-center justify-center px-6 py-16 text-center">
-          <p className="lbl rounded-full bg-[var(--tile-lime-bg)] px-3 py-1 text-[var(--tile-lime-fg)]">404</p>
-          <h1 className="text-display mt-5 text-4xl font-extrabold text-ink sm:text-6xl">Page not found</h1>
-          <p className="mt-4 max-w-md text-ink-soft">The page you are looking for may have been moved or removed.</p>
-          <Link
-            href="/"
-            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-[var(--tile-ink-bg)] px-5 text-sm font-semibold text-[var(--tile-ink-fg)] transition hover:opacity-85"
-          >
+    <PageShell>
+      <div className="wrap flex min-h-[60vh] flex-col items-center justify-center text-center">
+        <p className="bp-divider lbl text-ink-faint">404 · Outside the distribution</p>
+        <h1 className="text-display mt-6 text-[clamp(2.75rem,7vw,6rem)] text-ink">
+          Page not <span className="serif-accent">found</span>
+        </h1>
+        <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
+          This point is not in the space. It may have moved, or it never existed.
+        </p>
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <Link href="/" className="btn-primary">
             <ArrowLeft className="size-4" aria-hidden="true" />
             Back home
           </Link>
+          <Link href="/projects/" className="btn-ghost">
+            Browse the work
+          </Link>
+          <Link href="/blog/" className="btn-ghost">
+            Read the writing
+          </Link>
         </div>
-      </main>
-      <Footer />
-    </>
+      </div>
+    </PageShell>
   );
 }

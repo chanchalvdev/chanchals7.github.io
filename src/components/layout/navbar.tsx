@@ -40,7 +40,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-page/95 via-page/70 to-transparent pb-8",
+        "fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-page via-page/85 to-transparent pb-8",
         menuOpen && "bg-page pb-0",
       )}
     >

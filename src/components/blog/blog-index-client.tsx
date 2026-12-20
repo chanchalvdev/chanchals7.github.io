@@ -2,47 +2,46 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, PenLine, Search, X } from "lucide-react";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+import { ArrowUpRight, Search, X } from "lucide-react";
+import { PageHeader } from "@/components/layout/page-header";
+import { PageShell } from "@/components/layout/page-shell";
+import { SheetLoader } from "@/components/ui/sheet-loader";
 import { type StoredBlogPost, getPublishedBlogs, formatDate } from "@/lib/blog-storage";
 import { writingTopics } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 
-function BlogCard({ post }: { post: StoredBlogPost }) {
+function BlogRow({ post, index }: { post: StoredBlogPost; index: number }) {
+  const href = `/blog/post/${post.slug}/`;
   return (
-    <article className="tile tile-hover flex h-full flex-col p-6 sm:p-7">
-      <p className="lbl flex flex-wrap items-center gap-x-2 text-ink-faint">
-        {post.category ? (
-          <span className="rounded-full bg-[var(--tile-lime-bg)] px-2.5 py-0.5 text-[var(--tile-lime-fg)]">
-            {post.category}
-          </span>
-        ) : null}
-        {post.publishedAt ? formatDate(post.publishedAt) : formatDate(post.createdAt)} · {post.readTime}
-      </p>
-      <Link href={`/blog/post/${post.slug}/`} className="group mt-4">
-        <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-ink transition group-hover:text-cobalt">
-          {post.title}
-        </h2>
-      </Link>
-      {post.excerpt || post.seoDescription ? (
-        <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">
-          {post.excerpt || post.seoDescription}
+    <li className="border-t border-border">
+      <article className="group grid gap-x-8 gap-y-3 py-8 md:grid-cols-[9rem_minmax(0,1fr)_auto]">
+        <p className="lbl pt-1.5 text-ink-faint">
+          <span className="text-build">{String(index + 1).padStart(2, "0")}</span> ·{" "}
+          {formatDate(post.publishedAt ?? post.createdAt)}
         </p>
-      ) : null}
-      {post.tags.length > 0 && (
-        <p className="mt-4 font-mono text-xs leading-relaxed text-ink-faint">{post.tags.join(" · ")}</p>
-      )}
-      <div className="mt-auto pt-6">
-        <Link
-          href={`/blog/post/${post.slug}/`}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--tile-ink-bg)] px-4 text-sm font-semibold text-[var(--tile-ink-fg)] transition hover:opacity-85"
-        >
-          Read post
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </Link>
-      </div>
-    </article>
+        <div className="min-w-0">
+          {post.category ? <p className="lbl text-deploy">{post.category}</p> : null}
+          <h2 className="mt-2 text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-tight tracking-[-0.03em] text-ink">
+            <Link href={href} className="transition group-hover:text-build">
+              {post.title}
+            </Link>
+          </h2>
+          {post.excerpt || post.seoDescription ? (
+            <p className="mt-3 max-w-3xl text-[0.98rem] leading-relaxed text-ink-soft">{post.excerpt || post.seoDescription}</p>
+          ) : null}
+          {post.tags.length > 0 && (
+            <p className="mt-4 font-mono text-[0.7rem] leading-relaxed text-ink-faint">{post.tags.join(" · ")}</p>
+          )}
+        </div>
+        <div className="flex items-start gap-4 md:flex-col md:items-end">
+          <span className="font-mono text-xs text-ink-faint">{post.readTime}</span>
+          <Link href={href} className="btn-ghost text-sm" aria-label={`Read post: ${post.title}`}>
+            Read post
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </article>
+    </li>
   );
 }
 
@@ -163,172 +162,143 @@ export function BlogIndexClient() {
   }, [allPosts, search, activeCategory, activeTag, sortMode]);
 
   return (
-    <>
-      <Navbar />
-      <main className="px-3 pb-6 pt-6 sm:px-6">
-        <div className="mx-auto max-w-[70rem]">
-          <div className="tile p-7 sm:p-10">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition hover:text-ink"
+    <PageShell>
+      <PageHeader
+        back={{ href: "/", label: "Back home" }}
+        label="Writing · outputs"
+        title="Notes on building"
+        accent="agents."
+        lede="What I learn shipping AI agents, LLM apps and the systems around them, and keeping them safe in production."
+      >
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="relative flex-1">
+            <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
+            <label htmlFor="blog-search" className="sr-only">
+              Search posts
+            </label>
+            <input
+              id="blog-search"
+              type="search"
+              placeholder="Search posts…"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="h-12 w-full rounded-full border border-border-control bg-surface pl-11 pr-11 text-sm text-ink placeholder:text-ink-faint focus:border-build focus:outline-none"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-faint hover:text-ink"
+                aria-label="Clear search"
+              >
+                <X className="size-4" />
+              </button>
+            )}
+          </div>
+          <label htmlFor="blog-sort" className="sr-only">
+            Sort posts
+          </label>
+          <select
+            id="blog-sort"
+            value={sortMode}
+            onChange={(e) => setSortMode(e.target.value)}
+            className="h-12 rounded-full border border-border-control bg-surface-solid px-5 font-mono text-xs uppercase tracking-[0.08em] text-ink focus:border-build focus:outline-none"
           >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            Back home
-          </Link>
-
-          <div className="mt-8">
-            <p className="bp-divider lbl text-ink-faint">Writing</p>
-            <h1 className="text-display mt-4 text-4xl font-extrabold text-ink sm:text-6xl">
-              Notes on building <span className="serif-accent">agents</span>
-            </h1>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-              What I learn shipping AI agents, LLM apps, and the systems around them — and keeping
-              them safe in production.
-            </p>
-          </div>
-
-          {/* Search + sort bar */}
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
-              <input
-                type="text"
-                placeholder="Search posts…"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="h-12 w-full rounded-full border border-border-control bg-page pl-10 pr-10 text-sm text-ink placeholder:text-ink-faint focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
-              />
-              {search && (
-                <button
-                  onClick={() => setSearch("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-faint hover:text-ink"
-                  aria-label="Clear search"
-                >
-                  <X className="size-4" />
-                </button>
-              )}
-            </div>
-            <select
-              value={sortMode}
-              onChange={(e) => setSortMode(e.target.value)}
-              className="h-12 rounded-full border border-border-control bg-page px-4 text-sm font-medium text-ink focus:border-ink focus:outline-none"
-            >
-              {SORT_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* Category filters */}
-          {mounted && categories.length > 1 && (
-            <div className="mt-5 flex flex-wrap gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  aria-pressed={activeCategory === cat}
-                  className={cn(
-                    "h-9 rounded-full px-4 text-sm font-medium transition",
-                    activeCategory === cat
-                      ? "bg-[var(--tile-ink-bg)] text-[var(--tile-ink-fg)]"
-                      : "bg-surface-warm text-ink-soft hover:text-ink",
-                  )}
-                >
-                  {cat}
-                  {cat !== "All" ? (
-                    <span className="ml-1.5 font-mono text-xs opacity-70">{categoryCounts.get(cat)}</span>
-                  ) : null}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Tag filters */}
-          {mounted && allTags.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {allTags.map((tag) => (
-                <button
-                  key={tag}
-                  onClick={() => setActiveTag(activeTag === tag ? "" : tag)}
-                  aria-pressed={activeTag === tag}
-                  className={cn(
-                    "h-8 rounded-full px-3 font-mono text-xs transition",
-                    activeTag === tag
-                      ? "bg-[var(--tile-lime-bg)] text-[var(--tile-lime-fg)]"
-                      : "bg-surface-soft text-ink-faint hover:text-ink",
-                  )}
-                >
-                  {tag}
-                </button>
-              ))}
-            </div>
-          )}
-
-          </div>
-
-          {/* Results */}
-          {!mounted ? (
-            <div className="mt-3.5 grid gap-3.5 md:grid-cols-2">
-              {[1, 2].map((i) => (
-                <div key={i} className="tile p-7">
-                  <div className="h-5 w-1/3 animate-pulse rounded-full bg-muted" />
-                  <div className="mt-4 h-7 w-3/4 animate-pulse rounded-full bg-muted" />
-                  <div className="mt-3 h-4 w-full animate-pulse rounded-full bg-muted" />
-                  <div className="mt-2 h-4 w-5/6 animate-pulse rounded-full bg-muted" />
-                </div>
-              ))}
-            </div>
-          ) : filtered.length === 0 ? (
-            <div className="tile mt-3.5 flex flex-col items-center gap-4 py-20 text-center">
-              <div className="grid size-14 place-items-center rounded-2xl bg-[var(--tile-lime-bg)]">
-                <PenLine className="size-6 text-[var(--tile-lime-fg)]" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-lg font-bold text-ink">
-                  {allPosts.length === 0 ? "No blogs published yet" : "No posts match your filters"}
-                </p>
-                <p className="mt-1 text-sm text-ink-faint">
-                  {allPosts.length === 0
-                    ? "Engineering notes and product essays coming soon."
-                    : "Try adjusting your search or filters."}
-                </p>
-                {hasFilters && allPosts.length > 0 ? (
-                  <button
-                    onClick={clearFilters}
-                    className="mt-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--tile-ink-bg)] px-4 text-sm font-semibold text-[var(--tile-ink-fg)] transition hover:opacity-85"
-                  >
-                    Clear filters
-                  </button>
-                ) : null}
-              </div>
-            </div>
-          ) : (
-            <>
-              <div className="flex items-center justify-between gap-3 px-2 pt-6">
-                <p className="lbl text-ink-faint">
-                  {filtered.length} {filtered.length === 1 ? "post" : "posts"}
-                  {hasFilters ? ` of ${allPosts.length}` : ""}
-                </p>
-                {hasFilters ? (
-                  <button
-                    onClick={clearFilters}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft transition hover:text-ink"
-                  >
-                    <X className="size-3.5" aria-hidden="true" />
-                    Clear filters
-                  </button>
-                ) : null}
-              </div>
-              <div className="mt-3 grid gap-3.5 md:grid-cols-2">
-                {filtered.map((post) => (
-                  <BlogCard key={post.id} post={post} />
-                ))}
-              </div>
-            </>
-          )}
+            {SORT_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
         </div>
-      </main>
-      <Footer />
-    </>
+
+        {mounted && categories.length > 1 && (
+          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
+            {categories.map((cat) => (
+              <button
+                type="button"
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                aria-pressed={activeCategory === cat}
+                className={cn(
+                  "h-9 rounded-full border px-4 font-mono text-[0.7rem] uppercase tracking-[0.08em] transition",
+                  activeCategory === cat
+                    ? "border-transparent bg-ink text-page"
+                    : "border-border text-ink-soft hover:border-border-strong hover:text-ink",
+                )}
+              >
+                {cat}
+                {cat !== "All" ? <span className="ml-1.5 opacity-60">{categoryCounts.get(cat)}</span> : null}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {mounted && allTags.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2" role="group" aria-label="Filter by tag">
+            {allTags.map((tag) => (
+              <button
+                type="button"
+                key={tag}
+                onClick={() => setActiveTag(activeTag === tag ? "" : tag)}
+                aria-pressed={activeTag === tag}
+                className={cn(
+                  "font-mono text-xs transition",
+                  activeTag === tag ? "text-build" : "text-ink-faint hover:text-ink",
+                )}
+              >
+                #{tag}
+              </button>
+            ))}
+          </div>
+        )}
+      </PageHeader>
+
+      <section className="wrap mt-12" aria-label="Posts">
+        {!mounted ? (
+          <SheetLoader label="Loading posts" skeleton className="max-w-xl py-10" />
+        ) : filtered.length === 0 ? (
+          <div className="tile flex flex-col items-center gap-3 px-6 py-20 text-center">
+            <p className="font-display text-2xl font-medium tracking-[-0.03em] text-ink">
+              {allPosts.length === 0 ? "No posts published yet" : "No posts match your filters"}
+            </p>
+            <p className="text-sm text-ink-faint">
+              {allPosts.length === 0
+                ? "Engineering notes and product essays are on the way."
+                : "Try a different search, topic or tag."}
+            </p>
+            {hasFilters && allPosts.length > 0 ? (
+              <button type="button" onClick={clearFilters} className="btn-primary mt-4">
+                Clear filters
+              </button>
+            ) : null}
+          </div>
+        ) : (
+          <>
+            <div className="flex items-center justify-between gap-3 pb-4">
+              <p className="lbl text-ink-faint">
+                {filtered.length} {filtered.length === 1 ? "post" : "posts"}
+                {hasFilters ? ` of ${allPosts.length}` : ""}
+              </p>
+              {hasFilters ? (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft transition hover:text-ink"
+                >
+                  <X className="size-3.5" aria-hidden="true" />
+                  Clear filters
+                </button>
+              ) : null}
+            </div>
+            <ol className="border-b border-border">
+              {filtered.map((post, i) => (
+                <BlogRow key={post.id} post={post} index={i} />
+              ))}
+            </ol>
+          </>
+        )}
+      </section>
+    </PageShell>
   );
 }

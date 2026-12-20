@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Martian_Mono } from "next/font/google";
+import { Albert_Sans, Spline_Sans_Mono, Unbounded } from "next/font/google";
 import { VisitTracker } from "@/components/analytics/visit-tracker";
 import { AskMe } from "@/components/chat/ask-me";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -13,18 +13,25 @@ import {
 import { graph, personSchema, websiteSchema } from "@/lib/structured-data";
 import "./globals.css";
 
-// Instrument Sans for everything people read; Martian Mono for the flap
-// board, codes and small labels. Variable names are kept from the old system.
-const instrumentSans = Instrument_Sans({
+// Unbounded for display type (and the particle name, which is sampled from
+// it), Albert Sans for everything people read, Spline Sans Mono for labels.
+const unbounded = Unbounded({
   subsets: ["latin"],
-  variable: "--font-space",
+  weight: ["300", "400", "500", "600", "800"],
+  variable: "--font-unbounded",
   display: "swap",
 });
 
-const martianMono = Martian_Mono({
+const albertSans = Albert_Sans({
+  subsets: ["latin"],
+  variable: "--font-albert",
+  display: "swap",
+});
+
+const splineMono = Spline_Sans_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-ibm-mono",
+  variable: "--font-splinemono",
   display: "swap",
 });
 
@@ -114,8 +121,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e9e1d3",
-  colorScheme: "light",
+  themeColor: "#04050a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -126,9 +133,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${instrumentSans.variable} ${martianMono.variable}`}
+      className={`h-full antialiased ${unbounded.variable} ${albertSans.variable} ${splineMono.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-page">
+      <body className="flex min-h-full flex-col">
         {/* Person + WebSite are site-wide facts; per-page graphs reference
             these by @id instead of restating them. */}
         <JsonLd data={graph(personSchema(), websiteSchema())} />

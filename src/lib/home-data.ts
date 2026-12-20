@@ -1,17 +1,8 @@
 import { experience, githubActivity, nowDoing, profile, projects } from "@/content/portfolio";
 import { getPublishedBlogs } from "@/lib/blog-storage";
-import { fetchGitHubContributions, fetchPublicContributions, type ContributionCalendar } from "@/lib/github";
+import { fetchGitHubContributions, fetchPublicContributions } from "@/lib/github";
+import { contributionLevels } from "@/lib/latent/contributions";
 import { fetchShipEvents } from "@/lib/shipping";
-
-/** How many weeks of the GitHub calendar the activity scene draws. */
-export const ACTIVITY_WEEKS = 26;
-
-/** GitHub level 0–4 per day: GitHub's own shade when present, else scaled to the window's busiest day. */
-export function contributionLevels(calendar: ContributionCalendar, weeks = ACTIVITY_WEEKS) {
-  const days = calendar.weeks.slice(-weeks).flatMap((w) => w.contributionDays);
-  const max = Math.max(1, ...days.map((d) => d.contributionCount));
-  return days.map((d) => d.level ?? (d.contributionCount === 0 ? 0 : Math.min(4, Math.ceil((d.contributionCount / max) * 4))));
-}
 
 // Build-time snapshots. Either can fail (no token locally, rate limits) —
 // the page must still build, so each degrades to "nothing to show".

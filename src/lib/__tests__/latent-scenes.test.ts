@@ -112,7 +112,7 @@ describe("projectTone", () => {
 
 describe("contributionLevels", () => {
   it("prefers GitHub's own level and scales the rest to the busiest day", async () => {
-    const { contributionLevels } = await import("@/lib/home-data");
+    const { contributionLevels } = await import("@/lib/latent/contributions");
     const day = (count: number, level?: number) => ({ date: "2026-01-01", contributionCount: count, color: "", level });
     const levels = contributionLevels({
       total: 10,
@@ -122,7 +122,7 @@ describe("contributionLevels", () => {
   });
 
   it("keeps only the most recent weeks", async () => {
-    const { contributionLevels } = await import("@/lib/home-data");
+    const { contributionLevels } = await import("@/lib/latent/contributions");
     const week = { contributionDays: Array.from({ length: 7 }, () => ({ date: "", contributionCount: 1, color: "", level: 2 })) };
     expect(contributionLevels({ total: 0, weeks: Array(40).fill(week) }, 26)).toHaveLength(182);
   });

@@ -45,3 +45,9 @@ next-env.d.ts
 
 # supabase cli
 supabase/.temp
+
+# design exploration: local-only previews and their catalogue
+/DESIGN-CONCEPTS.md
+/src/app/v/
+/src/components/variants/
+/.impeccable/

@@ -60,7 +60,7 @@ export async function loadHomeData() {
         subtitle: p.title.split(" — ")[1] ?? p.category,
         category: p.category,
         year: p.year,
-        live: p.board?.status === "BOARDING",
+        live: Boolean(p.live),
         description: p.description,
         stack: p.stack,
         metrics: p.metrics,

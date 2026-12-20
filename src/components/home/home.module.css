@@ -1,0 +1,669 @@
+/* Latent home. Each section is one viewport tall and leaves room for the
+   shape the particle field forms behind it. */
+
+.main {
+  position: relative;
+  z-index: 1;
+}
+
+.main > section {
+  position: relative;
+  min-height: 100svh;
+  padding: 110px clamp(20px, 5vw, 80px) 70px;
+}
+
+.label {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.h2 {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 4.2vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.h2 em,
+.huge em {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--ink-faint);
+}
+
+.body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 28px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── scene rail ── */
+.rail {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 36px);
+  top: 50%;
+  z-index: 10;
+  transform: translateY(-50%);
+}
+
+.rail ol {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+}
+
+.rail a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.rail span {
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.rail i {
+  order: 2;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  transition: transform 0.3s, background 0.3s;
+}
+
+.rail a:hover span,
+.rail a:focus-visible span,
+.railOn span {
+  opacity: 1;
+  transform: none;
+}
+
+.rail .railOn {
+  color: var(--ink);
+}
+
+.railOn i {
+  background: var(--ink);
+  transform: scale(1.7);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+/* ── hero: the particles spell the name above ── */
+.hero {
+  display: flex;
+  align-items: flex-end;
+}
+
+.heroFoot {
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.roles {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.2vw, 17px);
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin-top: 14px;
+  max-width: 46ch;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.cue {
+  display: flex;
+  max-width: 22ch;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  /* clear of the floating chat launcher */
+  margin-bottom: 76px;
+}
+
+.cue span {
+  flex: none;
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(var(--ink), transparent);
+  transform-origin: top;
+  animation: drip 2s ease-in-out infinite;
+}
+
+@keyframes drip {
+  0% { transform: scaleY(0); }
+  60% { transform: scaleY(1); }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ── claims: three columns under three clusters ── */
+.claims {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.claimCols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  padding-right: 60px;
+  list-style: none;
+}
+
+.claimCols li {
+  max-width: 34ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.idx {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--c);
+}
+
+.claimCols h3 {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: clamp(30px, 3vw, 44px);
+  letter-spacing: -0.04em;
+  color: var(--c);
+}
+
+.claimCols p {
+  margin-top: 12px;
+}
+
+/* ── now: left column, the orbit on the right ── */
+.now {
+  display: flex;
+  align-items: center;
+}
+
+.nowCol {
+  max-width: min(46%, 560px);
+}
+
+.nowList {
+  display: grid;
+  gap: 26px;
+  margin-top: 36px;
+  list-style: none;
+}
+
+.nowList li {
+  padding-left: 20px;
+  border-left: 2px solid var(--c);
+}
+
+.nowHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.nowHead b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--c);
+}
+
+.nowHead span {
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.nowList .body {
+  margin-top: 8px;
+}
+
+/* ── work: list left, clusters centre, detail right ── */
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) 1fr minmax(0, 25%);
+  align-items: center;
+  gap: 24px;
+}
+
+.main > .work,
+.main > .activity {
+  padding-right: 110px;
+}
+
+.workList {
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.workList li {
+  border-bottom: 1px solid var(--border);
+}
+
+.workList button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 34px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-faint);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s, padding 0.25s;
+}
+
+.workList button:hover,
+.workList button:focus-visible,
+.workList .workOn {
+  padding-left: 10px;
+  color: var(--ink);
+}
+
+.wIdx,
+.wYear {
+  font-family: var(--font-code);
+  font-size: 11px;
+}
+
+.wName {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: -0.03em;
+}
+
+.live {
+  color: var(--deploy);
+}
+
+.allWork {
+  display: inline-block;
+  margin-top: 18px;
+  font-weight: 600;
+  color: var(--build);
+}
+
+.detail {
+  grid-column: 3;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(6, 8, 16, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.detail h3 {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.detail .body {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.metrics dd {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.metrics dt {
+  font-family: var(--font-code);
+  font-size: 9.5px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.stack {
+  margin-top: 14px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.detail .row {
+  margin-top: 18px;
+}
+
+.small {
+  min-height: 2.4rem;
+  padding: 0 1.1rem;
+  font-size: 13px;
+}
+
+.private {
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+/* ── career: the river runs down the left ── */
+.main > .career {
+  padding-left: clamp(120px, 32vw, 520px);
+  padding-right: 120px;
+}
+
+.jobs {
+  display: grid;
+  margin-top: 40px;
+  list-style: none;
+}
+
+.jobs li {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.jYear {
+  padding-top: 6px;
+  font-family: var(--font-code);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.jobs h3 {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.jRole {
+  margin-top: 4px;
+  font-family: var(--font-code);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.jobs .body {
+  max-width: 64ch;
+  margin-top: 10px;
+  font-size: 15.5px;
+}
+
+/* ── activity: writing left, the grid forms on the right ── */
+.activity {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.posts {
+  margin-top: 30px;
+  list-style: none;
+}
+
+.posts li {
+  border-top: 1px solid var(--border);
+}
+
+.posts a {
+  display: grid;
+  gap: 6px;
+  padding: 18px 0;
+}
+
+.posts span {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+
+.posts a:hover span,
+.posts a:focus-visible span {
+  color: var(--build);
+}
+
+.posts small,
+.empty {
+  font-family: var(--font-code);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.empty {
+  margin-top: 24px;
+}
+
+.gh {
+  align-self: end;
+  justify-self: end;
+  max-width: 34ch;
+  /* clear of the floating chat launcher */
+  margin-bottom: max(4vh, 88px);
+  text-align: right;
+}
+
+.ghTotal {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(56px, 6vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.ghLbl {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+
+.ghLbl b {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* ── contact: inside the ring ── */
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.huge {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(64px, 10vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.huge em {
+  color: var(--break);
+}
+
+.sub {
+  max-width: 46ch;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.center {
+  justify-content: center;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 40px;
+  list-style: none;
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.socials a:hover,
+.socials a:focus-visible {
+  color: var(--ink);
+}
+
+.copy {
+  margin-top: 18px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+/* ── narrow screens: the shape sits above, the copy below ── */
+@media (max-width: 760px) {
+  .rail {
+    display: none;
+  }
+
+  .main > section {
+    padding: 96px 20px 60px;
+  }
+
+  .heroFoot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cue {
+    display: none;
+  }
+
+  .claims {
+    justify-content: flex-end;
+  }
+
+  .claimCols {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 56vh;
+    padding: 0;
+  }
+
+  .now {
+    align-items: flex-end;
+  }
+
+  .nowCol {
+    max-width: none;
+    margin-top: 52vh;
+  }
+
+  .main > .work {
+    grid-template-columns: 1fr;
+    padding-top: 48vh;
+    padding-right: 20px;
+  }
+
+  .detail {
+    grid-column: 1;
+  }
+
+  .main > .career {
+    padding-left: 64px;
+    padding-right: 20px;
+  }
+
+  .main > .activity {
+    grid-template-columns: 1fr;
+    padding-top: 36vh;
+    padding-right: 20px;
+  }
+
+  .gh {
+    justify-self: start;
+    text-align: left;
+  }
+
+  /* text crossing the field gets a scrim so it stays readable */
+  .body {
+    background: rgba(4, 5, 10, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue span {
+    animation: none;
+  }
+}

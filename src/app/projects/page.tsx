@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+import { PageHeader } from "@/components/layout/page-header";
+import { PageShell } from "@/components/layout/page-shell";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProjectList } from "@/components/sections/project-list";
 import { projects } from "@/content/portfolio";
@@ -52,30 +50,16 @@ export default function ProjectsPage() {
           ]),
         )}
       />
-      <Navbar />
-      <main>
-        <section className="px-3 pt-6 sm:px-6">
-          <div className="tile mx-auto max-w-[70rem] p-7 sm:p-10">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition hover:text-ink"
-            >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              Back home
-            </Link>
-            <p className="bp-divider lbl mt-8 text-ink-faint">Work archive</p>
-            <h1 className="text-display mt-4 max-w-4xl text-4xl font-extrabold text-ink sm:text-6xl">
-              Agents and platforms, <span className="serif-accent">shipped</span>.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-              Case studies of AI agents, RAG pipelines, and the backends and interfaces around them —
-              built end to end and run in production.
-            </p>
-          </div>
-        </section>
-        <ProjectList projects={projects} title="All projects" />
-      </main>
-      <Footer />
+      <PageShell>
+        <PageHeader
+          back={{ href: "/", label: "Back home" }}
+          label={`Work archive · ${projects.length} clusters`}
+          title="Agents and platforms,"
+          accent="shipped."
+          lede="Case studies of AI agents, RAG pipelines, and the backends and interfaces around them, built end to end and run in production. Red is security work, blue is AI, amber is the platform underneath."
+        />
+        <ProjectList projects={projects} />
+      </PageShell>
     </>
   );
 }

@@ -77,3 +77,36 @@ test.describe("admin", () => {
     await expect(page.getByRole("button", { name: /sign in/i })).toBeVisible();
   });
 });
+
+test.describe("latent home", () => {
+  test("the particle field follows the section under the middle of the screen", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("canvas[aria-hidden='true']").first()).toBeAttached();
+    const rail = page.getByRole("navigation", { name: "Sections" });
+    await expect(rail.locator("[aria-current='location']")).toHaveText(/origin/i);
+
+    await page.locator("#projects").scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.getElementById("projects")!.scrollIntoView());
+    await expect(rail.locator("[aria-current='location']")).toHaveText(/work/i);
+  });
+
+  test("choosing a project swaps the detail card", async ({ page }) => {
+    await page.goto("/#projects");
+    const list = page.locator("#projects ol button");
+    const detail = page.locator("#work-detail h3");
+    const second = list.nth(1);
+    const name = (await second.locator("span").nth(1).textContent())!.trim();
+    await second.click();
+    await expect(second).toHaveAttribute("aria-pressed", "true");
+    await expect(detail).toHaveText(name);
+  });
+
+  test("inner pages share the shell: navbar, field and footer", async ({ page }) => {
+    for (const path of ["/projects/", "/blog/"]) {
+      await page.goto(path);
+      await expect(page.getByRole("banner")).toBeVisible();
+      await expect(page.locator("canvas[aria-hidden='true']").first()).toBeAttached();
+      await expect(page.getByRole("heading", { name: /let's talk/i })).toBeVisible();
+    }
+  });
+});

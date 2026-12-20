@@ -24,7 +24,7 @@ function initials(name: string) {
 }
 
 const inputClass =
-  "w-full rounded-2xl border border-border-control bg-page px-4 text-sm text-ink placeholder:text-ink-faint focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt";
+  "w-full rounded-2xl border border-border-control bg-surface-solid px-4 text-sm text-ink placeholder:text-ink-faint focus:border-build focus:outline-none";
 
 export function BlogComments({ slug }: { slug: string }) {
   const [comments, setComments] = useState<BlogComment[] | null>(null);
@@ -91,7 +91,7 @@ export function BlogComments({ slug }: { slug: string }) {
           {comments.map((comment) => (
             <li key={comment.id} className="flex gap-3.5">
               <span
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--tile-lav-bg)] font-mono text-xs font-medium text-[var(--tile-lav-fg)]"
+                className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-surface-warm font-mono text-xs font-medium text-build"
                 aria-hidden="true"
               >
                 {initials(comment.authorName) || "?"}
@@ -113,7 +113,7 @@ export function BlogComments({ slug }: { slug: string }) {
       )}
 
       <form onSubmit={handleSubmit} className="mt-8 grid gap-3 border-t border-border pt-7" noValidate>
-        <p className="font-semibold text-ink">Leave a comment</p>
+        <p className="font-display font-medium tracking-[-0.02em] text-ink">Leave a comment</p>
         <label className="sr-only" htmlFor="comment-name">Name</label>
         <input
           id="comment-name"
@@ -158,7 +158,7 @@ export function BlogComments({ slug }: { slug: string }) {
           <button
             type="submit"
             disabled={state === "sending"}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--tile-ink-bg)] px-5 text-sm font-semibold text-[var(--tile-ink-fg)] transition hover:opacity-85 disabled:opacity-60"
+            className="btn-primary disabled:opacity-60"
           >
             <Send className="size-4" aria-hidden="true" />
             {state === "sending" ? "Sending…" : "Post comment"}
@@ -168,7 +168,7 @@ export function BlogComments({ slug }: { slug: string }) {
         <div aria-live="polite">
           {error ? <p className="text-sm font-medium text-coral">{error}</p> : null}
           {state === "sent" ? (
-            <p className="flex items-center gap-2 rounded-2xl bg-[var(--tile-lime-bg)] px-4 py-3 text-sm font-medium text-[var(--tile-lime-fg)]">
+            <p className="flex items-center gap-2 rounded-2xl border border-build/40 bg-build/10 px-4 py-3 text-sm font-medium text-ink">
               <Check className="size-4" aria-hidden="true" />
               Thanks — your comment will appear once it&apos;s approved.
             </p>

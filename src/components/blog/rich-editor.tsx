@@ -446,7 +446,7 @@ export function RichEditor({ value, onChange, placeholder = "Start writing…" }
 
       {/* Link dialog */}
       {linkDialog.open && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/20 backdrop-blur-sm">
+        <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 backdrop-blur-sm">
           <div className="w-full max-w-sm rounded-xl border border-ink/10 bg-surface p-6 shadow-float">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-ink">Insert link</h3>

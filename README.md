@@ -8,7 +8,7 @@ The site is a statically exported Next.js app hosted on GitHub Pages. The dynami
 
 ## What's on the site
 
-- **Home**: a bento layout with roles, experience, skills, a live GitHub contributions graph and the featured project.
+- **Home**: one field of particles that re-forms for every section. It spells the name, splits into three clusters (build, deploy, break), orbits the current work, gathers into project clusters, flows as a career river, redraws the live GitHub calendar and closes as a ring around the contact line.
 - **Projects** (`/projects`): case studies for [Casewright](https://chanchalverma.dev/projects/go-siem-agent-llm-classifier/), [ThreatRAG](https://chanchalverma.dev/projects/threat-rag/), the Enterprise File Ingestion Platform and [AgentOps AI](https://chanchalverma.dev/projects/agentops-ai/).
 - **Blog** (`/blog`): posts written in a built-in rich-text editor, with moderated reader comments.
 - **Ask about me**: a chat that answers visitors' questions about Chanchal, using only the site's own [`llms.txt`](src/app/llms.txt).
@@ -24,6 +24,17 @@ The site is a statically exported Next.js app hosted on GitHub Pages. The dynami
 | AI | Gemini, falling back to a second Gemini model and then OpenRouter |
 | Testing | Vitest (unit), Playwright (end-to-end) |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
+
+## Design: Latent
+
+The whole site is one embedding space. A fixed canvas of particles is the only visual; the type stays quiet so the field can carry the page.
+
+- **Palette**: near-black (`#04050a`) with three signal colours, one per claim: build blue `#7ea6ff`, deploy amber `#ffcf6b`, break red `#ff5d73`. Projects take their category's colour (security red, AI blue, platform amber).
+- **Type**: Unbounded for display (the particle name is sampled from it), Albert Sans for reading, Spline Sans Mono for labels.
+- **Scenes**: each home section carries a `data-scene`; the section crossing the middle of the viewport decides the field's shape. The geometry is pure and unit-tested ([`src/lib/latent/scenes.ts`](src/lib/latent/scenes.ts)); the renderer is [`src/components/latent/particle-field.tsx`](src/components/latent/particle-field.tsx). Inner pages run a sparse ambient field behind translucent panels.
+- **Motion**: particles ease to their targets and scatter from the pointer. With reduced motion they jump to their shape and the frame is drawn once per change; the loop pauses while the tab is hidden.
+- **Tokens**: [`src/app/globals.css`](src/app/globals.css). Token names are shared by every page, so the blog, admin, case studies and chat follow the system without page-specific colours.
+- **Generated images**: covers, architecture diagrams, the social card and icons are drawn from code by `npm run images` ([`scripts/images/`](scripts/images/)).
 
 ## How it fits together
 
@@ -79,6 +90,7 @@ Without the Supabase variables the site still builds and runs; the blog, chat an
 | `npm run lint` | Run ESLint |
 | `npm test` | Run unit tests (Vitest) |
 | `npm run test:e2e` | Run end-to-end tests (Playwright) |
+| `npm run images` | Re-render covers, diagrams, social card and icons (`-- covers`, `diagrams`, `social` or `icons` for one group) |
 
 ## Supabase setup
 
@@ -124,12 +136,12 @@ Edge Functions are not deployed by this workflow. After changing anything in `su
 
 ```
 src/app/          Pages and routes (home, projects, blog, admin), llms.txt, sitemap, feed
-src/components/   UI sections, blog editor and viewer, chat, layout
+src/components/   Latent field, home sections, blog editor and viewer, chat, layout
 src/content/      Portfolio content: profile, experience, skills, projects
-src/lib/          Supabase client, chat wiring, helpers
+src/lib/          Supabase client, chat wiring, scene geometry, helpers
 supabase/         Edge Functions and database migrations
 case-study/       Source material for the project case studies
-scripts/          One-time Supabase setup
+scripts/          One-time Supabase setup; image renderer (scripts/images)
 e2e/              Playwright smoke tests
 ```
 

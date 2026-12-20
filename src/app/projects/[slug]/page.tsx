@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import { Code2, ExternalLink, Gauge, ShieldCheck, Wrench } from "lucide-react";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
+import { ArrowUpRight, Code2 } from "lucide-react";
+import { PageHeader } from "@/components/layout/page-header";
+import { PageShell } from "@/components/layout/page-shell";
 import { JsonLd } from "@/components/seo/json-ld";
-import { BackButton } from "@/components/ui/back-button";
 import { projects } from "@/content/portfolio";
+import { PALETTE, projectTone } from "@/lib/latent/scenes";
 import { absoluteUrl } from "@/lib/site";
 import { breadcrumbSchema, graph, projectSchema } from "@/lib/structured-data";
 
@@ -17,16 +18,12 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: ProjectPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
-    return {
-      title: "Project not found",
-    };
+    return { title: "Project not found" };
   }
 
   const url = absoluteUrl(`/projects/${project.slug}/`);
@@ -46,10 +43,10 @@ export async function generateMetadata({
   };
 }
 
-const narrativeSections = [
-  { key: "challenge", label: "The problem", icon: ShieldCheck },
-  { key: "solution", label: "What I built", icon: Wrench },
-  { key: "impact", label: "Why it matters", icon: Gauge },
+const narrative = [
+  { key: "challenge", label: "The problem" },
+  { key: "solution", label: "What I built" },
+  { key: "impact", label: "Why it matters" },
 ] as const;
 
 export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
@@ -57,6 +54,9 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) notFound();
+
+  const [name, subtitle] = project.title.split(" — ");
+  const tone = { "--c": PALETTE[projectTone(project.category)] } as CSSProperties;
 
   return (
     <>
@@ -70,115 +70,123 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
           ]),
         )}
       />
-      <Navbar />
-      <main>
-        <article className="px-3 pb-6 pt-6 sm:px-6">
-          <div className="mx-auto grid max-w-[70rem] gap-3.5 lg:grid-cols-12">
-            <header className="tile p-7 sm:p-10 lg:col-span-12">
-              <BackButton />
-              <p className="bp-divider lbl mt-8 text-ink-faint">
-                {project.category} case study · {project.year}
-              </p>
-              <h1 className="text-display mt-4 max-w-4xl text-4xl font-extrabold text-ink sm:text-6xl">
-                {project.title}
-              </h1>
-              <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-                {project.description}
-              </p>
-            </header>
+      <PageShell>
+        <article style={tone}>
+          <PageHeader
+            back={{ href: "/#projects", label: "Back to projects" }}
+            label={`${project.category} case study · ${project.year}`}
+            title={name}
+            accent={subtitle}
+            lede={project.description}
+          />
 
-            {project.coverImage ? (
-              <div className="tile bg-[#0b1530] lg:col-span-8">
+          {project.coverImage ? (
+            <div className="wrap mt-12">
+              <figure className="tile">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={project.coverImage} alt={`${project.title} — title`} className="w-full" />
-              </div>
-            ) : null}
-
-            <div className={`grid content-start gap-3.5 ${project.coverImage ? "lg:col-span-4" : "sm:grid-cols-3 lg:col-span-12"}`}>
-              {project.metrics.map((metric, index) => (
-                <div
-                  key={metric.label}
-                  className={`tile p-6 ${["tile-lime", "tile-lav", "tile-sky"][index % 3]}`}
-                >
-                  <p className="text-4xl font-extrabold tracking-tight">{metric.value}</p>
-                  <p className="lbl on-tile-soft mt-1.5">{metric.label}</p>
-                </div>
-              ))}
+                <img
+                  src={project.coverImage}
+                  alt={`${name}: title card`}
+                  width={1800}
+                  height={945}
+                  className="block h-auto w-full"
+                />
+              </figure>
             </div>
+          ) : null}
 
-            <div className="grid content-start gap-3.5 lg:col-span-8">
-              {narrativeSections.map(({ key, label, icon: Icon }) => (
-                <section key={key} className="tile p-7 sm:p-8">
-                  <h2 className="lbl flex items-center gap-2 text-ink-faint">
-                    <Icon className="size-4" aria-hidden="true" />
+          <dl className="wrap mt-4 grid gap-4 sm:grid-cols-3">
+            {project.metrics.map((metric) => (
+              <div key={metric.label} className="tile flex flex-col-reverse gap-2 p-6">
+                <dt className="lbl text-ink-faint">{metric.label}</dt>
+                <dd className="font-display text-4xl font-medium tracking-[-0.04em] text-[var(--c)]">{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="wrap mt-16 grid gap-12 lg:grid-cols-12">
+            <div className="grid content-start gap-12 lg:col-span-8">
+              {narrative.map(({ key, label }, i) => (
+                <section key={key} aria-labelledby={`cs-${key}`}>
+                  <h2 id={`cs-${key}`} className="lbl flex items-center gap-3 text-ink-faint">
+                    <span className="text-[var(--c)]">0{i + 1}</span>
                     {label}
                   </h2>
-                  <p className="mt-3 text-[1.05rem] leading-relaxed text-ink">{project[key]}</p>
+                  <p className="mt-4 text-[1.15rem] leading-relaxed text-ink">{project[key]}</p>
                 </section>
               ))}
 
-              <section className="tile tile-ink p-7 sm:p-8">
-                <h2 className="lbl on-tile-soft">Results</h2>
-                <ul className="mt-4 grid gap-3">
+              <section aria-labelledby="cs-results" className="hairline pt-10">
+                <h2 id="cs-results" className="lbl flex items-center gap-3 text-ink-faint">
+                  <span className="text-[var(--c)]">04</span>
+                  Results
+                </h2>
+                <ul className="mt-5 grid gap-4">
                   {project.results.map((result) => (
-                    <li key={result} className="flex gap-3 text-[1.02rem] leading-relaxed">
-                      <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[var(--tile-lime-bg)]" aria-hidden="true" />
+                    <li key={result} className="flex gap-4 text-[1.05rem] leading-relaxed text-ink-soft">
+                      <span
+                        className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[var(--c)] shadow-[0_0_10px_2px_var(--c)]"
+                        aria-hidden="true"
+                      />
                       <span>{result}</span>
                     </li>
                   ))}
                 </ul>
               </section>
-
-              {project.detailImage ? (
-                <div className="tile bg-white p-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={project.detailImage} alt={`${project.title} — architecture`} className="w-full rounded-[1.25rem]" />
-                </div>
-              ) : null}
             </div>
 
-            <aside className="grid h-fit gap-3.5 lg:sticky lg:top-24 lg:col-span-4">
+            <aside className="grid h-fit gap-4 lg:sticky lg:top-28 lg:col-span-4">
               <div className="tile p-6">
-                <p className="lbl text-ink-faint">Stack</p>
+                <h2 className="lbl text-ink-faint">Stack</h2>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {project.stack.map((item) => (
-                    <li key={item} className="chip">{item}</li>
+                    <li key={item} className="chip">
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>
-              <div className="tile tile-lime p-6">
-                <p className="lbl on-tile-soft">Links</p>
-                <div className="mt-4 grid gap-2">
-                  {project.links.github ? (
-                    <a
-                      href={project.links.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--tile-lime-fg)] px-4 text-sm font-semibold text-[var(--tile-lime-bg)] transition hover:opacity-90"
-                    >
+              <div className="tile p-6">
+                <h2 className="lbl text-ink-faint">Links</h2>
+                <div className="mt-4 grid gap-3">
+                  {project.links.github && !project.confidential ? (
+                    <a href={project.links.github} target="_blank" rel="noreferrer" className="btn-primary">
                       <Code2 className="size-4" aria-hidden="true" />
                       View on GitHub
                     </a>
                   ) : null}
                   {project.links.demo ? (
-                    <a
-                      href={project.links.demo}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-black/10 px-4 text-sm font-semibold transition hover:bg-black/15"
-                    >
+                    <a href={project.links.demo} className="btn-ghost w-fit">
                       Request a demo
-                      <ExternalLink className="size-4" aria-hidden="true" />
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
                     </a>
                   ) : null}
                 </div>
-                <p className="on-tile-soft mt-4 text-sm leading-6">
-                  Some production details are summarized to respect employer and client confidentiality.
+                <p className="mt-4 text-sm leading-6 text-ink-faint">
+                  Some production details are summarised to respect employer and client confidentiality.
                 </p>
               </div>
             </aside>
           </div>
+
+          {project.detailImage ? (
+            <section aria-labelledby="cs-arch" className="wrap mt-16">
+              <h2 id="cs-arch" className="lbl text-ink-faint">
+                Architecture
+              </h2>
+              <figure className="tile mt-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={project.detailImage}
+                  alt={`${name}: system architecture`}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+              </figure>
+            </section>
+          ) : null}
         </article>
-      </main>
-      <Footer />
+      </PageShell>
     </>
   );
 }

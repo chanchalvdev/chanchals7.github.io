@@ -479,7 +479,7 @@ function EditorView({
   return (
     <div className="min-h-screen bg-page">
       {/* Top bar */}
-      <div className="sticky top-0 z-30 border-b border-ink/8 bg-surface/95 backdrop-blur-xl">
+      <div className="sticky top-0 z-30 border-b border-border bg-surface-solid/95 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <div className="flex items-center gap-3">
             <button
@@ -668,15 +668,14 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-page">
       {/* Header */}
-      <header className="border-b border-ink/8 bg-surface">
+      <header className="border-b border-border bg-surface-solid">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-3">
-            <div className="grid size-9 place-items-center rounded-lg bg-cobalt font-mono text-[0.8rem] font-bold text-page">
-              CV
-            </div>
             <div>
-              <p className="text-sm font-bold text-ink">Admin Panel</p>
-              <p className="text-xs text-ink/40">{section === "blog" ? "Blog management" : "Visitor analytics"}</p>
+              <p className="font-display text-sm font-semibold tracking-[-0.01em] text-ink">
+                chanchal<span className="text-break">.</span>verma <span className="font-light text-ink-faint">/ admin</span>
+              </p>
+              <p className="lbl mt-0.5 text-ink-faint">{section === "blog" ? "Writing" : "Visitors"}</p>
             </div>
           </div>
 

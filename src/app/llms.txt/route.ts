@@ -6,6 +6,7 @@ import {
   projects,
   skillGroups,
 } from "@/content/portfolio";
+import { profileFaq } from "@/content/faq";
 import { extractPlainTextExcerpt } from "@/lib/blog-html";
 import { getPublishedBlogsWithContent } from "@/lib/blog-storage";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
@@ -78,11 +79,14 @@ export async function GET() {
     ...education.map((entry) => `- ${entry.degree}, ${entry.school} (${entry.period})`),
     ...certifications.map((cert) => `- Certification: ${cert}`),
     "",
+    "## Frequently asked",
+    "",
+    ...profileFaq.flatMap(({ question, answer }) => [`### ${question}`, answer, ""]),
     "## Machine-readable",
     "",
     `- Sitemap: ${SITE_URL}/sitemap.xml`,
     `- RSS: ${SITE_URL}/feed.xml`,
-    `- JSON-LD: embedded on every page (Person, WebSite, BlogPosting, CreativeWork)`,
+    `- JSON-LD: embedded on every page (Person, WebSite, ProfilePage, FAQPage, BlogPosting, CreativeWork)`,
     "",
   ];
 

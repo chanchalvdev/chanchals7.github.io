@@ -534,6 +534,36 @@
 }
 
 /* ── contact: inside the ring ── */
+/* ── faq: plain answers over a quiet field ── */
+.main > .faq {
+  min-height: auto;
+  padding-left: clamp(120px, 32vw, 520px);
+  padding-right: 120px;
+}
+
+.faqList {
+  display: grid;
+  margin-top: 40px;
+}
+
+.faqList > div {
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.faqList dt {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.faqList dd {
+  max-width: 68ch;
+  margin-top: 8px;
+  font-size: 15.5px;
+}
+
 .contact {
   display: flex;
   flex-direction: column;
@@ -643,6 +673,15 @@
   .main > .career {
     padding-left: 64px;
     padding-right: 20px;
+  }
+
+  .main > .faq {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .faqList dt {
+    font-size: 18px;
   }
 
   .main > .activity {

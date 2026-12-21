@@ -73,3 +73,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Ping Bing & co. with every page so changes reach ChatGPT search,
+      # Copilot and other IndexNow engines quickly. Never fails the deploy.
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        run: node scripts/indexnow.mjs

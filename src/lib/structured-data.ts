@@ -14,6 +14,7 @@ import {
   skillGroups,
   type Project,
 } from "@/content/portfolio";
+import { profileFaq } from "@/content/faq";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -122,33 +123,10 @@ export function profilePageSchema() {
  * and self-contained so they can be quoted without surrounding context.
  */
 export function faqSchema() {
-  const qa: Array<[string, string]> = [
-    [
-      "Who is Chanchal Verma?",
-      "Chanchal Verma is an AI Engineer, Forward Deployed Engineer and AI Security Engineer based in Abu Dhabi, UAE, with over 6 years of experience — currently building agentic AI at CPX. He builds production AI agents end to end, working closely with the teams who use them, and designs them to be secure from day one.",
-    ],
-    [
-      "What does Chanchal Verma do?",
-      "He turns real-world problems into shipped AI products: agentic systems and RAG pipelines, the Python and Go backends behind them, and the React interfaces people use them through. At CPX he builds a multi-tenant, multi-agent AI platform used by teams across the organisation, secured with scoped tools, guardrails, and human-in-the-loop review.",
-    ],
-    [
-      "What technologies does Chanchal Verma work with?",
-      "Agno, LangGraph, LangChain, Pydantic AI, MCP, RAG, Qdrant and Langfuse for AI systems, with models like MiniMax-M3 and GPT-OSS-120B; Python (FastAPI, Django) and Go on the backend; React, Next.js and TypeScript on the frontend; and Azure (AKS), AWS, Kubernetes, Argo CD, Terraform, Keycloak and HashiCorp Vault across cloud and security.",
-    ],
-    [
-      "Where is Chanchal Verma based?",
-      "Abu Dhabi, United Arab Emirates, and open to relocating worldwide. He has worked with teams across the UAE, Germany, India, and the United States.",
-    ],
-    [
-      "How can I contact or hire Chanchal Verma?",
-      `Email ${profile.email} or reach out on LinkedIn at ${profile.linkedin}. He is open to AI Engineer, Forward Deployed Engineer and AI Security roles, and consulting engagements.`,
-    ],
-  ];
-
   return {
     "@type": "FAQPage",
     "@id": `${SITE_URL}/#faq`,
-    mainEntity: qa.map(([question, answer]) => ({
+    mainEntity: profileFaq.map(({ question, answer }) => ({
       "@type": "Question",
       name: question,
       acceptedAnswer: { "@type": "Answer", text: answer },

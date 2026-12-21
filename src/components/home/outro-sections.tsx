@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AskButton } from "@/components/ui/ask-button";
+import { profileFaq } from "@/content/faq";
 import type { HomeData } from "@/lib/home-data";
 import s from "./home.module.css";
 
@@ -91,6 +92,31 @@ export function ActivitySection({
 }
 
 /** The closing ring. On the home page this is also the footer. */
+/**
+ * Questions people ask an answer engine about this profile, answered in full
+ * on the page. Answers are always in the HTML (not collapsed or fetched), so
+ * search engines, AI crawlers and screen readers all read the same text the
+ * FAQPage JSON-LD carries.
+ */
+export function FaqSection() {
+  return (
+    <section id="faq" data-scene="ambient" className={s.faq} aria-labelledby="faq-title">
+      <p className={s.label}>Frequently asked</p>
+      <h2 id="faq-title" className={s.h2}>
+        Questions, <em>answered.</em>
+      </h2>
+      <dl className={s.faqList}>
+        {profileFaq.map(({ question, answer }) => (
+          <div key={question}>
+            <dt>{question}</dt>
+            <dd className={s.body}>{answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 export function ContactSection({ profile }: { profile: HomeData["profile"] }) {
   const socials = [
     { label: "GitHub", href: profile.github },

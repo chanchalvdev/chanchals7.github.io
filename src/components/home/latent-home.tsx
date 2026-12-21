@@ -8,7 +8,7 @@ import type { HomeData } from "@/lib/home-data";
 import { contributionLevels } from "@/lib/latent/contributions";
 import { projectTone, type Scene } from "@/lib/latent/scenes";
 import { ClaimsSection, HeroSection, NowSection } from "./intro-sections";
-import { ActivitySection, CareerSection, ContactSection } from "./outro-sections";
+import { ActivitySection, CareerSection, ContactSection, FaqSection } from "./outro-sections";
 import { WorkSection } from "./work-section";
 import s from "./home.module.css";
 
@@ -19,6 +19,7 @@ const RAIL: { scene: Scene; href: string; label: string }[] = [
   { scene: "work", href: "#projects", label: "Work" },
   { scene: "career", href: "#career", label: "Career" },
   { scene: "activity", href: "#writing", label: "Signal" },
+  { scene: "ambient", href: "#faq", label: "FAQ" },
   { scene: "contact", href: "#contact", label: "Contact" },
 ];
 
@@ -79,6 +80,7 @@ export function LatentHome({ data }: { data: HomeData }) {
           latestShip={data.latestShip}
           github={data.profile.github}
         />
+        <FaqSection />
         <ContactSection profile={data.profile} />
       </main>
     </>
